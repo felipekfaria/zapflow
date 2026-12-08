@@ -44,8 +44,8 @@
   --pastel-sol-soft: #fef9d7;
   --pastel-sol-ink: #854d0e;
 
-  --azul-eletrico: #4f6bff;
-  --lima: #d8f852;
+  --azul-eletrico: #1F3B7A;
+  --lima: #FB8966;
 
   /* Estados semânticos */
   --ok: #059669;
@@ -58,8 +58,8 @@
   --info-suave: #ebf3ff;
 
   /* Tipografia geométrica moderna (ZERO serifada) */
-  --fonte-titulo: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --fonte-texto: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --fonte-titulo: 'Raleway', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --fonte-texto: 'Raleway', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   /* Sem fonte mono na interface (regra do designer): números e códigos curtos usam a fonte do texto
      com algarismos de largura fixa. Só bloco de código de verdade (config, JSON) usa --fonte-codigo. */
   --fonte-mono: var(--fonte-texto);
@@ -97,8 +97,8 @@
   --linha: #2a2d37;
   --linha-forte: #3a3f4d;
 
-  --acao: #d8f852;
-  --acao-hover: #e5ff75;
+  --acao: #FB8966;
+  --acao-hover: #ff9d78;
   --acao-suave: #252b1a;
   --acao-texto: #111215;
 

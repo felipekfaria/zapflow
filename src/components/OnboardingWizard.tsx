@@ -38,7 +38,7 @@ export function OnboardingWizard({ data, initialStep = 'perfil', onClose, onFini
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  const [systemName, setSystemName] = useState('ZapFlow OS');
+  const [systemName, setSystemName] = useState('Eleven Mídias');
   const [operatorName, setOperatorName] = useState('');
   const [operatorEmail, setOperatorEmail] = useState('');
   const [defaultNiche, setDefaultNiche] = useState('geral');
@@ -58,7 +58,7 @@ export function OnboardingWizard({ data, initialStep = 'perfil', onClose, onFini
     const out = await r.json();
     if (out.ok) {
       if (out.config) {
-        setSystemName(out.config.systemName || 'ZapFlow OS');
+        setSystemName(out.config.systemName || 'Eleven Mídias');
         setOperatorName(out.config.operatorName || '');
         setOperatorEmail(out.config.operatorEmail || '');
         setDefaultNiche(out.config.defaultNiche || 'geral');
@@ -189,13 +189,13 @@ export function OnboardingWizard({ data, initialStep = 'perfil', onClose, onFini
   };
 
   return (
-    <div className="onb-overlay" role="dialog" aria-modal="true" aria-label="Primeiros passos do ZapFlow">
+    <div className="onb-overlay" role="dialog" aria-modal="true" aria-label="Primeiros passos do Eleven">
       <div className="onb-shell">
         <aside className="onb-rail">
           <div className="onb-rail-top">
             <span className="onb-brand">
               <ZapFlowLogo size={28} />
-              <strong>{systemName || 'ZapFlow OS'}</strong>
+              <strong>{systemName || 'Eleven Mídias'}</strong>
             </span>
             <p className="onb-rail-desc">Configure o essencial em etapas curtas. Qualquer passo pode ser pulado e ajustado depois em Conexões.</p>
           </div>
@@ -253,7 +253,7 @@ export function OnboardingWizard({ data, initialStep = 'perfil', onClose, onFini
                 <div className="sys-form-grid">
                   <label className="sys-field">
                     <span>Nome do sistema</span>
-                    <input required value={systemName} onChange={(e) => setSystemName(e.target.value)} placeholder="ZapFlow OS" />
+                    <input required value={systemName} onChange={(e) => setSystemName(e.target.value)} placeholder="Eleven Mídias" />
                   </label>
                   <label className="sys-field">
                     <span>Seu nome</span>

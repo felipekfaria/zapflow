@@ -42,7 +42,7 @@ type BubbleKind = 'hover' | 'leave' | 'rage' | 'joke' | null;
 export function ZapFlowLogo({
   size = 42,
   onClick,
-  title = 'ZapFlow OS',
+  title = 'Eleven Mídias',
   className = '',
   hero = false,
 }: {
@@ -245,7 +245,7 @@ export function ZapFlowLogo({
   const boom = mood === 'boom';
   const joke = mood === 'joke';
   const staged = hero && (angry || boom || joke);
-  const eyeFill = angry || boom ? '#ffe566' : '#d8f852';
+  const eyeFill = angry || boom ? '#ffe566' : '#FB8966';
 
   const logoInner = (
     <div
@@ -306,9 +306,9 @@ export function ZapFlowLogo({
       >
         <defs>
           <linearGradient id={`${gid}-body`} x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor={angry ? '#ef4444' : '#3b82f6'} />
-            <stop offset="55%" stopColor={angry ? '#dc2626' : '#4f46e5'} />
-            <stop offset="100%" stopColor={angry ? '#7f1d1d' : '#7c3aed'} />
+            <stop offset="0%" stopColor={angry ? '#ef4444' : '#71B9E6'} />
+            <stop offset="55%" stopColor={angry ? '#dc2626' : '#2a4f94'} />
+            <stop offset="100%" stopColor={angry ? '#7f1d1d' : '#1F3B7A'} />
           </linearGradient>
           <linearGradient id={`${gid}-visor`} x1="10" y1="14" x2="38" y2="34" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor={angry ? '#2a0606' : '#12141c'} />
@@ -316,8 +316,8 @@ export function ZapFlowLogo({
           </linearGradient>
         </defs>
         <g className="zf-logo-antenna">
-          <path d="M24 3v5" stroke={angry ? '#fecaca' : '#d8f852'} strokeWidth="3" strokeLinecap="round" />
-          <circle cx="24" cy="3.5" r="2.5" fill={angry ? '#fecaca' : '#d8f852'} />
+          <path d="M24 3v5" stroke={angry ? '#fecaca' : '#FB8966'} strokeWidth="3" strokeLinecap="round" />
+          <circle cx="24" cy="3.5" r="2.5" fill={angry ? '#fecaca' : '#FB8966'} />
         </g>
         <rect className="zf-logo-body" x="4" y="8" width="40" height="36" rx="14" fill={`url(#${gid}-body)`} />
         <rect x="9" y="15" width="30" height="20" rx="9" fill={`url(#${gid}-visor)`} />

@@ -131,7 +131,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ initialized, onAuthenticated
         ? 'Você fica como dono desta instalação. Depois daqui, só entra quem você convidar.'
         : 'O nome aparece no painel e nas propostas. O resto ensina a IA a falar do seu jeito, e dá para preencher depois.';
     return (
-      <div className="nv pc pc-setup is-aberta" role="main" aria-label="Instalação do ZapFlow">
+      <div className="nv pc pc-setup is-aberta" role="main" aria-label="Instalação do Eleven">
         <div className="bv-aurora" aria-hidden="true">
           <i className="bv-mancha bv-mancha-1" />
           <i className="bv-mancha bv-mancha-2" />
@@ -146,7 +146,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ initialized, onAuthenticated
           <header className="nv-topo">
             <span className="nv-marca">
               <ZapFlowLogo size={26} />
-              <b>ZapFlow</b>
+              <b>Eleven</b>
               <span>Instalação</span>
             </span>
             <span className="pc-seguro" title="Sessão HttpOnly, senha com scrypt, proteção CSRF e trava contra força bruta">
@@ -160,7 +160,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ initialized, onAuthenticated
                 <strong>Modo visualização.</strong>{' '}
                 {previewDone
                   ? 'Tudo certo: numa instalação nova, aqui a conta seria criada e os primeiros passos começariam. Nada foi salvo.'
-                  : 'É assim que a instalação aparece para quem abre o ZapFlow pela primeira vez. Nada do que você digitar aqui é salvo.'}{' '}
+                  : 'É assim que a instalação aparece para quem abre o Eleven pela primeira vez. Nada do que você digitar aqui é salvo.'}{' '}
                 <a href="/">Voltar ao painel</a>
               </div>
             )}
@@ -169,7 +169,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ initialized, onAuthenticated
               <div className="pc-setup-boneco" aria-hidden="true">
                 <Mascote key={step} pose={step === 1 ? 'acena' : 'feliz'} tamanho={92} className="entra" />
                 <span key={`f-${step}`} className="nv-fala">
-                  {step === 1 ? 'Oi! Eu sou o ZapFlow.' : 'Quase lá!'}
+                  {step === 1 ? 'Oi! Eu sou o Eleven.' : 'Quase lá!'}
                 </span>
               </div>
               <h1 key={`t-${step}`} className="nv-titulo">
@@ -347,7 +347,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ initialized, onAuthenticated
             <ZapFlowLogo size={34} />
           </div>
           <div>
-            <strong>ZapFlow OS</strong>
+            <strong>Eleven Mídias</strong>
             <span>{initialized ? 'Acesso protegido' : 'Instalação inicial segura'}</span>
           </div>
           <span className="auth-sec-pill" title="Sessão HttpOnly, hash scrypt, proteção CSRF e anti-força-bruta">
@@ -402,7 +402,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ initialized, onAuthenticated
             </label>
 
             <button type="submit" className="btn btn-acao auth-submit" disabled={busy}>
-              <Lock size={14} /> {busy ? 'Verificando…' : 'Entrar no ZapFlow'}
+              <Lock size={14} /> {busy ? 'Verificando…' : 'Entrar no Eleven'}
             </button>
           </form>
         ) : null}
