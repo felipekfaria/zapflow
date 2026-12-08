@@ -1,8 +1,8 @@
-// Cargos 2.0: quem não vê valores em R$ vê "R$ •••" no lugar.
+// Cargos 2.0: quem não vê valores em € vê "€ •••" no lugar.
 // O servidor já manda os valores zerados (a proteção de verdade é lá); isto aqui só evita
-// mostrar um "R$ 0,00" que parece real. Vale para toda formatação em moeda da tela,
+// mostrar um "€ 0,00" que parece real. Vale para toda formatação em moeda da tela,
 // inclusive os formatadores próprios de cada módulo, sem precisar mexer em cada um.
-export const MASCARA_DE_VALOR = 'R$ •••';
+export const MASCARA_DE_VALOR = '€ •••';
 let ocultar = false;
 
 export function valoresOcultos() {

@@ -35,7 +35,7 @@ async function investigate(agent, tools) {
     }
     if (step.tool === 'ops_snapshot' && d.totalContacts != null) {
       findings.push({
-        text: `${d.totalContacts} contatos · ${d.orderCount} pedidos · R$ ${Number(d.orderSum || 0).toFixed(0)}`,
+        text: `${d.totalContacts} contatos · ${d.orderCount} pedidos · € ${Number(d.orderSum || 0).toFixed(0)}`,
         confidence: 0.95,
       });
     }
@@ -51,7 +51,7 @@ async function investigate(agent, tools) {
     }
     if (step.tool === 'top_buyers' && d.buyers?.[0]) {
       findings.push({
-        text: `Top receita: ${d.buyers[0].name} (R$ ${Number(d.buyers[0].revenue || 0).toFixed(0)})`,
+        text: `Top receita: ${d.buyers[0].name} (€ ${Number(d.buyers[0].revenue || 0).toFixed(0)})`,
         confidence: 0.9,
         refs: d.buyers.slice(0, 3).map((b) => b.name),
       });

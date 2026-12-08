@@ -64,7 +64,7 @@ export function initTrackingV3Schema() {
       provider TEXT NOT NULL,
       external_account_id TEXT NOT NULL DEFAULT '',
       name TEXT NOT NULL,
-      currency TEXT NOT NULL DEFAULT 'BRL',
+      currency TEXT NOT NULL DEFAULT 'EUR',
       timezone TEXT NOT NULL DEFAULT 'America/Sao_Paulo',
       status TEXT NOT NULL DEFAULT 'disconnected',
       capabilities_json TEXT NOT NULL DEFAULT '{}',
@@ -86,7 +86,7 @@ export function initTrackingV3Schema() {
       status TEXT NOT NULL DEFAULT 'active',
       budget REAL NOT NULL DEFAULT 0,
       spend REAL NOT NULL DEFAULT 0,
-      currency TEXT NOT NULL DEFAULT 'BRL',
+      currency TEXT NOT NULL DEFAULT 'EUR',
       start_date TEXT NOT NULL DEFAULT '',
       end_date TEXT NOT NULL DEFAULT '',
       utm_source TEXT NOT NULL DEFAULT '',
@@ -131,7 +131,7 @@ export function initTrackingV3Schema() {
       metric_date TEXT NOT NULL,
       granularity TEXT NOT NULL DEFAULT 'daily',
       source TEXT NOT NULL DEFAULT 'manual',
-      currency TEXT NOT NULL DEFAULT 'BRL',
+      currency TEXT NOT NULL DEFAULT 'EUR',
       spend REAL NOT NULL DEFAULT 0,
       impressions INTEGER NOT NULL DEFAULT 0,
       clicks INTEGER NOT NULL DEFAULT 0,
@@ -243,7 +243,7 @@ export function initTrackingV3Schema() {
       format TEXT NOT NULL,
       platform TEXT NOT NULL DEFAULT 'other',
       language TEXT NOT NULL DEFAULT 'pt-BR',
-      currency TEXT NOT NULL DEFAULT 'BRL',
+      currency TEXT NOT NULL DEFAULT 'EUR',
       granularity TEXT NOT NULL DEFAULT 'aggregate',
       period_start TEXT NOT NULL DEFAULT '',
       period_end TEXT NOT NULL DEFAULT '',
@@ -292,7 +292,7 @@ export function initTrackingV3Schema() {
       click_id_type TEXT NOT NULL DEFAULT '',
       click_id_value TEXT NOT NULL DEFAULT '',
       value REAL NOT NULL DEFAULT 0,
-      currency TEXT NOT NULL DEFAULT 'BRL',
+      currency TEXT NOT NULL DEFAULT 'EUR',
       event_time TEXT NOT NULL,
       dedup_id TEXT NOT NULL UNIQUE,
       consent_granted INTEGER NOT NULL DEFAULT 1,
@@ -369,7 +369,7 @@ export function migrateLegacyTrackingToV3() {
       const cid = uid('cmp');
       db.prepare(
         `INSERT INTO campaigns (id, provider, name, objective, status, budget, spend, currency, utm_source, utm_medium, utm_campaign, data_source, is_paid, created_at, updated_at)
-         VALUES (?, ?, ?, 'leads', ?, 0, ?, 'BRL', ?, ?, ?, 'migrated_link', ?, ?, ?)`
+         VALUES (?, ?, ?, 'leads', ?, 0, ?, 'EUR', ?, ?, ?, 'migrated_link', ?, ?, ?)`
       ).run(
         cid,
         paid ? provider : 'organic',
@@ -1005,7 +1005,7 @@ function buildCampaignFinancialMetricsAgora({ model = 'last_non_direct', windowD
     const costPerSale = att.attributedOrders > 0 && spend > 0 ? Number((spend / att.attributedOrders).toFixed(2)) : null;
     const conversionRate = leads > 0 ? Number(((att.attributedOrders / leads) * 100).toFixed(2)) : null;
     const avgTicket = att.attributedOrders > 0 ? Number((att.netRevenue / att.attributedOrders).toFixed(2)) : null;
-    const roas = c.currency !== 'BRL' ? null : spend > 0 && att.netRevenue > 0 ? Number((att.netRevenue / spend).toFixed(2)) : spend > 0 ? 0 : null;
+    const roas = c.currency !== 'EUR' ? null : spend > 0 && att.netRevenue > 0 ? Number((att.netRevenue / spend).toFixed(2)) : spend > 0 ? 0 : null;
 
     return {
       ...c,
@@ -1287,7 +1287,7 @@ function detectRevenueLeakageAgora({ campaignId = null, responseSlaMinutes = 30 
         stage: camp.observedMetrics.leads > 0 ? 'conversao' : 'aquisicao',
         agents: [],
         contacts: campContacts.slice(0, 8).map((x) => ({ id: x.id, name: x.name, stage: x.stage })),
-        evidence: `R$ ${camp.financial.spend.toFixed(2)} investido(s) com ${camp.observedMetrics.leads} lead(s) e 0 vendas atribuídas.`,
+        evidence: `€ ${camp.financial.spend.toFixed(2)} investido(s) com ${camp.observedMetrics.leads} lead(s) e 0 vendas atribuídas.`,
         possibleCauses:
           camp.observedMetrics.leads === 0
             ? ['Segmentação/anúncio sem gerar cliques qualificados ou rastreamento ausente']
@@ -1376,7 +1376,7 @@ export function buildConversionDiscrepancies({ model = 'last_non_direct', window
 }
 
 export function simulateBudgetReallocation({ totalBudget = null, model = 'last_non_direct', windowDays = 30 } = {}) {
-  const camps = buildCampaignFinancialMetrics({ model, windowDays }).filter((c) => c.is_paid && c.currency==='BRL');
+  const camps = buildCampaignFinancialMetrics({ model, windowDays }).filter((c) => c.is_paid && c.currency==='EUR');
   const currentTotal = camps.reduce((s, c) => s + c.financial.spend, 0);
   const targetBudget = totalBudget !== null && Number(totalBudget) > 0 ? Number(totalBudget) : currentTotal;
   if (!camps.length || targetBudget <= 0) {
@@ -1596,7 +1596,7 @@ export function buildDynamicJourneys({ limit = 40, campaignId = null } = {}) {
     }
     // 6. Propostas / Contratos
     for (const p of props) {
-      steps.push({ type: 'proposal', at: p.created_at, label: `${p.doc_type || 'Proposta'}: ${p.title}`, detail: `${p.status} · R$ ${Number(p.amount || 0).toFixed(2)}` });
+      steps.push({ type: 'proposal', at: p.created_at, label: `${p.doc_type || 'Proposta'}: ${p.title}`, detail: `${p.status} · € ${Number(p.amount || 0).toFixed(2)}` });
     }
     // 7. Pedidos, Pagamentos Confirmados e Estornos (distinção rigorosa!)
     for (const o of ords) {
@@ -1604,14 +1604,14 @@ export function buildDynamicJourneys({ limit = 40, campaignId = null } = {}) {
         type: 'order',
         at: o.created_at,
         label: `Pedido criado: ${o.item_name}`,
-        detail: `R$ ${Number(o.total_amount || 0).toFixed(2)} · Pagamento: ${isOrderPaid(o) ? 'confirmado' : 'pendente'}`,
+        detail: `€ ${Number(o.total_amount || 0).toFixed(2)} · Pagamento: ${isOrderPaid(o) ? 'confirmado' : 'pendente'}`,
       });
       if (isOrderPaid(o) && o.paid_at) {
         steps.push({
           type: 'payment',
           at: o.paid_at,
           label: 'Pagamento confirmado',
-          detail: `R$ ${getOrderNetRevenue(o).toFixed(2)}`,
+          detail: `€ ${getOrderNetRevenue(o).toFixed(2)}`,
         });
       }
       if (Number(o.refunded_amount || 0) > 0) {
@@ -1619,7 +1619,7 @@ export function buildDynamicJourneys({ limit = 40, campaignId = null } = {}) {
           type: 'refund',
           at: o.refunded_at || o.created_at,
           label: 'Estorno registrado',
-          detail: `-R$ ${Number(o.refunded_amount).toFixed(2)}`,
+          detail: `-€ ${Number(o.refunded_amount).toFixed(2)}`,
         });
       }
     }
@@ -1708,7 +1708,7 @@ export function enqueueCommercialConversion({
   orderId = null,
   proposalId = null,
   value = 0,
-  currency = 'BRL',
+  currency = 'EUR',
   eventTime = new Date().toISOString(),
   consentGranted = false,
 }) {

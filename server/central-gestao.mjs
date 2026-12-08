@@ -21,7 +21,7 @@ import { perguntarIA, montarModelos } from './ia-v2.mjs';
 import { horasDaSemanaPorPessoa } from './horas.mjs';
 
 const dataBr = (iso) => (iso ? String(iso).slice(0, 10).split('-').reverse().join('/') : '');
-const reais = (c) => (Number(c || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const reais = (c) => (Number(c || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' });
 const diasEntre = (a, b) => Math.round((Date.parse(`${String(b).slice(0, 10)}T12:00:00Z`) - Date.parse(`${String(a).slice(0, 10)}T12:00:00Z`)) / 86400000);
 const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : null);
 const pctBr = (v) => (v === null || v === undefined ? '—' : `${String(v).replace('.', ',')}%`);

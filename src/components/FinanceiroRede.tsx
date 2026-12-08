@@ -33,16 +33,16 @@ type Linha = {
 };
 type Coluna = 'nome' | 'entrou' | 'saiu' | 'caixa' | 'margem' | 'aReceber' | 'aPagar';
 
-/** Reais curtos: R$ 1,2 mi, R$ 345 mil, R$ 9.870 (com sinal quando negativo). */
+/** Reais curtos: € 1,2 mi, € 345 mil, € 9.870 (com sinal quando negativo). */
 export function reais(v: number) {
   const s = v < 0 ? '−' : '';
   const a = Math.abs(v);
   const corpo =
     a >= 1_000_000
-      ? `R$ ${(a / 1_000_000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`
+      ? `€ ${(a / 1_000_000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`
       : a >= 10_000
-        ? `R$ ${(a / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} mil`
-        : `R$ ${Math.round(a).toLocaleString('pt-BR')}`;
+        ? `€ ${(a / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} mil`
+        : `€ ${Math.round(a).toLocaleString('pt-BR')}`;
   return s + corpo;
 }
 const pct = (v: number | null) => (v == null ? '—' : `${Math.round(v)}%`);

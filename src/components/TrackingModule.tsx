@@ -89,7 +89,7 @@ const SOURCE_LABELS: Record<string, string> = {
 function money(amount: number, currency: string) {
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',
-    currency: /^[A-Z]{3}$/.test(currency) ? currency : 'BRL',
+    currency: /^[A-Z]{3}$/.test(currency) ? currency : 'EUR',
   }).format(amount);
 }
 
@@ -1002,11 +1002,11 @@ export function TrackingModule({
               </div>
               <div className="sys-form-grid">
                 <label>
-                  Orçamento planejado (R$)
+                  Orçamento planejado (€)
                   <input type="number" min="0" step="0.01" className="mono" value={campForm.budget} onChange={(e) => setCampForm({ ...campForm, budget: e.target.value })} />
                 </label>
                 <label>
-                  Investimento realizado (R$)
+                  Investimento realizado (€)
                   <input type="number" min="0" step="0.01" className="mono" value={campForm.spend} onChange={(e) => setCampForm({ ...campForm, spend: e.target.value })} />
                 </label>
               </div>
@@ -2115,7 +2115,7 @@ export function TrackingModule({
                     step="100"
                     value={simBudget}
                     onChange={(e) => setSimBudget(e.target.value)}
-                    placeholder={`Orçamento total em R$ (atual: ${summary.spend ?? 0})`}
+                    placeholder={`Orçamento total em € (atual: ${summary.spend ?? 0})`}
                   />
                   <button type="submit" className="btn btn-acao">
                     Calcular

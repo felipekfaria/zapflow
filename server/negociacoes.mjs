@@ -65,7 +65,7 @@ const STATUS = { rascunho: 'Rascunho', enviada: 'Esperando o cliente', aceita: '
 const CANAIS = { whatsapp: 'WhatsApp', link: 'link', equipe: 'registrado pela equipe' };
 
 const erro = (status, msg) => Object.assign(new Error(msg), { statusCode: status });
-const reais = (c) => (Number(c || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const reais = (c) => (Number(c || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' });
 const dataBr = (iso) => (iso ? String(iso).slice(0, 10).split('-').reverse().join('/') : '');
 const parse = (t, p) => {
   try {

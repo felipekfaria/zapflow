@@ -287,7 +287,7 @@ export function registerRedeRoutes(app) {
   const podeAjustarUnidade = (req, u) =>
     req.authType === 'session' && Boolean(req.authUser) && Boolean(u) && (ehDono(req.authUser) || (unidadesPermitidas(req.authUser).includes(u.id) && temEspecial(permissoesNaUnidade(req.authUser.id, u.id), 'gerenciar_equipe')));
   const ajustesDaUnidade = (req, u) => ({
-    // A meta em R$ só para quem cuida da unidade (o cargo pode não ver valores).
+    // A meta em € só para quem cuida da unidade (o cargo pode não ver valores).
     unidade: { ...formatarUnidade(u), metaMes: podeAjustarUnidade(req, u) ? Number(u.meta_mes) || 0 : null },
     empresa: redeDb.prepare('SELECT nome FROM rede_empresas WHERE id = ?').get(u.empresa_id)?.nome || '',
     podeEditar: podeAjustarUnidade(req, u) && !req.verComoPor,

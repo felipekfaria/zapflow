@@ -4,7 +4,7 @@
 //   meus    → o que é dela (cliente da carteira dela ou que ela atende, processo que ela toca)
 //   equipe  → o dela + o de quem está abaixo dela na hierarquia, nesta unidade
 //   unidade → tudo da unidade
-// e se ela vê valores em R$ (verValores). Isso vale na API: listas saem filtradas,
+// e se ela vê valores em € (verValores). Isso vale na API: listas saem filtradas,
 // fichas de fora do alcance respondem 403, e valores saem zerados para quem não vê.
 // Dono, integração (token) e cargo com alcance "unidade" passam direto.
 import { db } from './db.mjs';
@@ -123,7 +123,7 @@ const porCliente = (req, modulo) => {
   };
 };
 
-// ─── Valores em R$ ───────────────────────────────────────────────────────────
+// ─── Valores em € ───────────────────────────────────────────────────────────
 // Chaves de dinheiro que saem zeradas para quem não vê valores. Lista explícita:
 // nada de "zerar tudo que é número".
 const CHAVES_DE_VALOR = new Set([
@@ -173,9 +173,9 @@ export function motivoContraAcaoDaConsulta(req, action, payload = {}) {
   return null;
 }
 
-/** Tira os valores em R$ de um texto (resposta da Consulta para quem não vê valores). */
+/** Tira os valores em € de um texto (resposta da Consulta para quem não vê valores). */
 export function semReais(v) {
-  if (typeof v === 'string') return v.replace(/R\$\s?-?[\d.,]+(\s?(mil|milhões|milhão|k))?/gi, 'R$ •••');
+  if (typeof v === 'string') return v.replace(/€\s?-?[\d.,]+(\s?(mil|milhões|milhão|k))?/gi, '€ •••');
   if (Array.isArray(v)) return v.map(semReais);
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, semReais(x)]));
   return v;

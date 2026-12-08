@@ -123,7 +123,7 @@ export function registerFinanceV3Routes(app) {
       id,
       name,
       String(b.kind || 'checking'),
-      String(b.currency || 'BRL').toUpperCase(),
+      String(b.currency || 'EUR').toUpperCase(),
       b.initial_balance_cents !== undefined ? Math.round(Number(b.initial_balance_cents)) : toCents(b.initialBalance || 0),
       now
     );
@@ -276,7 +276,7 @@ export function registerFinanceV3Routes(app) {
     const payCents = b.amount !== undefined && b.amount !== '' ? toCents(b.amount) : remaining;
     if (!(payCents > 0)) return res.status(400).json({ ok: false, error: 'Valor de confirmação inválido.' });
     if (payCents > remaining) {
-      return res.status(400).json({ ok: false, error: `Valor (R$ ${fromCents(payCents).toFixed(2)}) maior que o saldo da cobrança (R$ ${fromCents(remaining).toFixed(2)}).` });
+      return res.status(400).json({ ok: false, error: `Valor (€ ${fromCents(payCents).toFixed(2)}) maior que o saldo da cobrança (€ ${fromCents(remaining).toFixed(2)}).` });
     }
 
     const now = new Date().toISOString();

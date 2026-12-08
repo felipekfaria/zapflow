@@ -265,7 +265,7 @@ export function formatClientDossier(ctx) {
     c.email ? `E-mail: ${c.email}` : null,
     c.doc ? `Doc: ${c.doc}` : null,
     c.city ? `Cidade: ${c.city}` : null,
-    c.dealValue ? `Negócio: R$ ${c.dealValue.toFixed(2)}` : null,
+    c.dealValue ? `Negócio: € ${c.dealValue.toFixed(2)}` : null,
     o.source || o.campaign
       ? `Origem: ${[o.source, o.medium, o.campaign].filter(Boolean).join(' / ') || '—'}`
       : 'Origem: não atribuída',
@@ -278,10 +278,10 @@ export function formatClientDossier(ctx) {
     ctx.orders.length
       ? `Pedidos: ${ctx.orders
           .slice(0, 5)
-          .map((x) => `${x.item_name} R$ ${Number(x.total_amount || 0).toFixed(0)} (${x.op_stage})`)
+          .map((x) => `${x.item_name} € ${Number(x.total_amount || 0).toFixed(0)} (${x.op_stage})`)
           .join(' · ')}`
       : null,
-    ctx.revenue ? `Receita em pedidos: R$ ${ctx.revenue.toFixed(2)}` : null,
+    ctx.revenue ? `Receita em pedidos: € ${ctx.revenue.toFixed(2)}` : null,
     ctx.proposals.length
       ? `Propostas: ${ctx.proposals.map((p) => `${p.title} (${p.status})`).join(' · ')}`
       : null,
@@ -336,7 +336,7 @@ export function answerCrmIntel(question) {
       lines(
         `${snap.totalContacts} contatos na base`,
         stages || '· (sem estágios)',
-        `${snap.msgCount} mensagens · ${snap.orderCount} pedidos · R$ ${Number(snap.orderSum).toFixed(0)} em pedidos`,
+        `${snap.msgCount} mensagens · ${snap.orderCount} pedidos · € ${Number(snap.orderSum).toFixed(0)} em pedidos`,
         snap.staleCount
           ? `${snap.staleCount} leads parados há 7+ dias sem resposta`
           : 'Nenhum lead parado há 7+ dias (pelo last_message_at)',
@@ -403,7 +403,7 @@ export function answerCrmIntel(question) {
               'Por origem atribuída:',
               ...camps.map(
                 (c) =>
-                  `· ${c.campaign}: ${c.leads} leads · ${c.won} fechados · pedidos R$ ${Number(c.orderRevenue).toFixed(0)}`
+                  `· ${c.campaign}: ${c.leads} leads · ${c.won} fechados · pedidos € ${Number(c.orderRevenue).toFixed(0)}`
               )
             )
           : null,
@@ -412,7 +412,7 @@ export function answerCrmIntel(question) {
               'Quem mais gerou receita (pedidos/fechados):',
               ...buyers.map(
                 (b) =>
-                  `· ${b.name}: R$ ${Number(b.revenue).toFixed(0)}${b.origin_campaign ? ` · campanha ${b.origin_campaign}` : ' · sem campanha'}`
+                  `· ${b.name}: € ${Number(b.revenue).toFixed(0)}${b.origin_campaign ? ` · campanha ${b.origin_campaign}` : ' · sem campanha'}`
               )
             )
           : null
@@ -429,7 +429,7 @@ export function answerCrmIntel(question) {
       lines(
         ...camps.map(
           (c) =>
-            `· ${c.campaign}: ${c.leads} leads · ${c.won} fechados · R$ ${Number(c.orderRevenue || c.dealSum || 0).toFixed(0)}`
+            `· ${c.campaign}: ${c.leads} leads · ${c.won} fechados · € ${Number(c.orderRevenue || c.dealSum || 0).toFixed(0)}`
         )
       ),
       { data: { campaigns: camps } }
@@ -445,7 +445,7 @@ export function answerCrmIntel(question) {
       lines(
         ...buyers.map(
           (b) =>
-            `· ${b.name} · R$ ${Number(b.revenue).toFixed(0)}${b.orders ? ` · ${b.orders} pedido(s)` : ''} · ${b.stage}${b.origin_campaign ? ` · ${b.origin_campaign}` : ''}`
+            `· ${b.name} · € ${Number(b.revenue).toFixed(0)}${b.orders ? ` · ${b.orders} pedido(s)` : ''} · ${b.stage}${b.origin_campaign ? ` · ${b.origin_campaign}` : ''}`
         )
       ),
       { data: { buyers } }
@@ -473,7 +473,7 @@ export function answerCrmIntel(question) {
               'Negócios abertos com valor:',
               ...hot.map(
                 (c) =>
-                  `· ${c.name} · ${c.stage} · R$ ${Number(c.deal_value).toFixed(0)} · ${c.last_message_at || 'sem msg'}`
+                  `· ${c.name} · ${c.stage} · € ${Number(c.deal_value).toFixed(0)} · ${c.last_message_at || 'sem msg'}`
               )
             )
           : 'Nenhum deal aberto com valor preenchido.',

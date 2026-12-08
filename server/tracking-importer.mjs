@@ -73,10 +73,10 @@ export function parseDateFlexible(raw) {
 
 function detectCurrency(textSample = '', rows = []) {
   const joined = `${textSample} ${rows.slice(0, 10).map((r) => Object.values(r).join(' ')).join(' ')}`;
-  if (/R\$|BRL/i.test(joined)) return 'BRL';
+  if (/€|R\$|BRL|EUR/i.test(joined)) return 'EUR';
   if (/USD|\$/i.test(joined)) return 'USD';
   if (/EUR|€/i.test(joined)) return 'EUR';
-  return 'BRL';
+  return 'EUR';
 }
 
 function detectPlatform(filename = '', headers = [], sampleText = '') {

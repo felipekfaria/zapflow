@@ -45,7 +45,7 @@ type Contrato = {
 };
 
 const chave = () => Math.random().toString(36).slice(2, 10);
-const reais = (c: number) => (Number(c || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const reais = (c: number) => (Number(c || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' });
 const paraCentavos = (txt: string) => {
   const limpo = String(txt || '').replace(/[^\d,.-]/g, '');
   const n = Number(limpo.includes(',') ? limpo.replace(/\./g, '').replace(',', '.') : limpo);
@@ -283,7 +283,7 @@ export function PropostaNegocio({
           <select className="input" value="" aria-label="Adicionar item do catálogo" onChange={(e) => addCatalogo(e.target.value)}>
             <option value="">+ Item do catálogo…</option>
             {products.map((p) => (
-              <option key={p.id} value={p.id}>{p.name} · {Number(p.price || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</option>
+              <option key={p.id} value={p.id}>{p.name} · {Number(p.price || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' })}</option>
             ))}
           </select>
           <button type="button" className="btn" onClick={addAvulso}><Plus size={14} /> Item avulso</button>

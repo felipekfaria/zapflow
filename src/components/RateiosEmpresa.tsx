@@ -162,7 +162,7 @@ export function RateiosEmpresa({ empresaFiltro, onMudou }: { empresaFiltro: stri
                   <input className="input" value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} placeholder="Aluguel da matriz" maxLength={80} autoFocus />
                 </label>
                 <label>
-                  <span>Valor por mês (R$)</span>
+                  <span>Valor por mês (€)</span>
                   <input className="input num" inputMode="decimal" value={form.valorMensal} onChange={(e) => setForm({ ...form, valorMensal: e.target.value })} placeholder="3.000,00" />
                 </label>
               </div>

@@ -85,9 +85,9 @@ const desde = (iso: string) => {
 };
 const curto = (v: number | null | undefined) => {
   if (v == null) return '—';
-  if (Math.abs(v) >= 1_000_000) return `R$ ${(v / 1_000_000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`;
-  if (Math.abs(v) >= 10_000) return `R$ ${Math.round(v / 1000).toLocaleString('pt-BR')} mil`;
-  return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  if (Math.abs(v) >= 1_000_000) return `€ ${(v / 1_000_000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`;
+  if (Math.abs(v) >= 10_000) return `€ ${Math.round(v / 1000).toLocaleString('pt-BR')} mil`;
+  return v.toLocaleString('pt-BR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 };
 const curtoCents = (c: number) => curto(c / 100);
 const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : null);

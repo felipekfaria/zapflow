@@ -42,7 +42,7 @@ type ExecutiveReportSpec = {
   sections: ReportSection[];
 };
 
-const money = (v: number) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const money = (v: number) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' });
 
 function trunc(s: string, max: number) {
   return s.length > max ? `${s.slice(0, max)}…` : s;

@@ -134,7 +134,7 @@ try {
   const env = await ok(`/api/negociacoes/${extra.id}/enviar`, { method: 'POST', body: {} });
   m = (await msgs(cli.id)).at(-1);
   assert.match(m.body, /Papelaria/);
-  assert.match(m.body, /R\$\s?900,00 a mais/);
+  assert.match(m.body, /€\s?900,00 a mais/);
   assert.match(m.body, /ACEITO/);
   assert.ok(env.link);
   assert.equal((await api(`/api/negociacoes/${extra.id}`, { method: 'PUT', body: { titulo: 'Y' } })).status, 409, 'enviada não muda');

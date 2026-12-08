@@ -400,7 +400,7 @@ export function MeuPerfil({
                     </div>
                   ))}
                   <div>
-                    <dt>Valores em R$</dt>
+                    <dt>Valores em €</dt>
                     <dd>{p.verValores ? 'Visíveis' : 'Escondidos'}</dd>
                   </div>
                 </dl>

@@ -669,7 +669,7 @@ export function seedDefaults() {
       JSON.stringify({
         summary: 'Dona de clínica estética quer refazer o site porque o atual não converte no celular.',
         pain: 'Site lento no 4G e sem botão claro de WhatsApp',
-        budget: 'Até R$ 2.500',
+        budget: 'Até € 2.500',
         urgency: 'Alta (quer lançar campanha na próxima semana)',
         nextStep: 'Enviar proposta da Landing Page + agendar Meet de 15 min',
         tags: ['quente', 'site', 'clínica'],

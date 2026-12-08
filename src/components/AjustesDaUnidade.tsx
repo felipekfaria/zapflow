@@ -116,7 +116,7 @@ export function AjustesDaUnidade({ onToast, irPara }: { onToast: (m: string) => 
           {r.unidade.metaMes !== null && (
             <label>
               <span>
-                <Target size={13} aria-hidden /> Meta do mês (R$)
+                <Target size={13} aria-hidden /> Meta do mês (€)
               </span>
               <input className="input num" inputMode="decimal" {...campo('metaMes')} placeholder="sem meta" />
             </label>

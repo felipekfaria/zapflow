@@ -148,7 +148,7 @@ app.use(conferirAcessoAUnidade);
 // Auditoria (registra ao terminar a resposta) e permissões do cargo.
 app.use(auditoriaMiddleware);
 app.use(exigirPermissaoMiddleware);
-// Alcance do cargo (meus / equipe / unidade) e valores em R$, aplicados na saída da API.
+// Alcance do cargo (meus / equipe / unidade) e valores em €, aplicados na saída da API.
 app.use(alcanceMiddleware);
 // Padrões da empresa: ?nivel=empresa nas Conexões lê e grava o padrão (não a unidade).
 app.use(nivelEmpresaMiddleware);
@@ -326,17 +326,17 @@ function computeDailyClose() {
   const lines = [
     `FECHAMENTO DO DIA (${today})`,
     `• Pedidos hoje: ${todayOrders.length}`,
-    `• Receita recebida (caixa): R$ ${totalReceivedToday.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
-    `• Faturado (competência): R$ ${totalSales.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
-    `• Despesas pagas: R$ ${totalExpenses.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
-    `• Fluxo líquido hoje (caixa): R$ ${netProfit.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
-    `• Saldo em contas (30d): R$ ${Number(fin30d.summary?.accountsBalanceBrl ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
-    `• A receber em aberto: R$ ${Number(fin30d.summary?.arOpenBrl ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+    `• Receita recebida (caixa): € ${totalReceivedToday.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+    `• Faturado (competência): € ${totalSales.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+    `• Despesas pagas: € ${totalExpenses.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+    `• Fluxo líquido hoje (caixa): € ${netProfit.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+    `• Saldo em contas (30d): € ${Number(fin30d.summary?.accountsBalanceBrl ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+    `• A receber em aberto: € ${Number(fin30d.summary?.arOpenBrl ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
   ];
   if (todayExpenses.length > 0) {
     lines.push('', 'Custos lançados:');
     for (const e of todayExpenses) {
-      lines.push(`- ${e.title} (${e.category}): R$ ${Number(e.amount).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`);
+      lines.push(`- ${e.title} (${e.category}): € ${Number(e.amount).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`);
     }
   }
   if (lowStock.length > 0) {
@@ -1262,7 +1262,7 @@ app.post('/api/contacts/:id/pix', async (req, res) => {
   });
   if (!pix.ok) return res.status(400).json(pix);
 
-  const msgBody = `Cobrança Pix gerada — R$ ${pix.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}\n${pix.description}\n\nCopia e Cola:\n${pix.brCode}`;
+  const msgBody = `Cobrança Pix gerada — € ${pix.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}\n${pix.description}\n\nCopia e Cola:\n${pix.brCode}`;
   const wa = await sendWhatsAppText(contact.phone, msgBody);
   const now = new Date().toISOString();
   const mid = uid('msg');

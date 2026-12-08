@@ -112,7 +112,7 @@ export function rebuildKnowledgeGraph() {
       id: `contact:${c.id}`,
       type: 'contact',
       label: c.name,
-      blurb: [c.stage, c.origin_campaign || c.origin_source || null, c.deal_value ? `R$ ${Number(c.deal_value).toFixed(0)}` : null]
+      blurb: [c.stage, c.origin_campaign || c.origin_source || null, c.deal_value ? `€ ${Number(c.deal_value).toFixed(0)}` : null]
         .filter(Boolean)
         .join(' · '),
       refTable: 'contacts',
@@ -152,7 +152,7 @@ export function rebuildKnowledgeGraph() {
         id: `result:won:${c.id}`,
         type: 'result',
         label: `Venda · ${c.name}`,
-        blurb: `R$ ${Number(c.deal_value || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+        blurb: `€ ${Number(c.deal_value || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
         refTable: 'contacts',
         refId: c.id,
         meta: { value: Number(c.deal_value || 0), routeTab: 'cash' },
@@ -162,7 +162,7 @@ export function rebuildKnowledgeGraph() {
         dst: resId,
         rel: 'resultado',
         weight: Number(c.deal_value || 1),
-        meta: { evidence: `Contato no estágio fechado (R$ ${Number(c.deal_value || 0).toFixed(2)})` },
+        meta: { evidence: `Contato no estágio fechado (€ ${Number(c.deal_value || 0).toFixed(2)})` },
       });
     }
   }
@@ -174,7 +174,7 @@ export function rebuildKnowledgeGraph() {
       id: `product:${o.product_id || o.item_name}`,
       type: 'product',
       label: o.item_name,
-      blurb: `R$ ${Number(o.total_amount || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} · ${o.status || 'pedido'}`,
+      blurb: `€ ${Number(o.total_amount || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} · ${o.status || 'pedido'}`,
       refTable: o.product_id ? 'products' : 'orders',
       refId: o.product_id || o.id,
       meta: { orderId: o.id, status: o.status, total: Number(o.total_amount || 0), routeTab: 'catalog' },
@@ -199,7 +199,7 @@ export function rebuildKnowledgeGraph() {
         id: `proposal:${p.id}`,
         type: 'proposal',
         label: p.title || 'Proposta',
-        blurb: `${p.status || 'draft'} · R$ ${Number(p.amount || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+        blurb: `${p.status || 'draft'} · € ${Number(p.amount || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
         refTable: 'proposals',
         refId: p.id,
         meta: { status: p.status, amount: Number(p.amount || 0), createdAt: p.created_at, routeTab: 'proposals' },

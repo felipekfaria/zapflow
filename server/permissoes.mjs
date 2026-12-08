@@ -405,7 +405,7 @@ export function unir(a, b) {
 /** `a` cabe inteira dentro de `b`? (para ninguém dar a outro mais poder do que tem) */
 export function contida(a, b) {
   for (const [m, acoes] of Object.entries(a.modulos)) if (acoes.some((x) => !(b.modulos[m] || []).includes(x))) return false;
-  // Ninguém dá um alcance maior do que o seu, nem valores em R$ que não vê.
+  // Ninguém dá um alcance maior do que o seu, nem valores em € que não vê.
   for (const m of Object.keys(a.modulos)) if (RANK_ALCANCE[alcanceNoModulo(a, m)] > RANK_ALCANCE[alcanceNoModulo(b, m)]) return false;
   if (a.verValores && b.verValores === false) return false;
   return a.especiais.every((e) => b.especiais.includes(e)) && a.cards.every((c) => b.cards.includes(c));

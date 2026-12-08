@@ -1,6 +1,6 @@
 // Painel da unidade: os números da unidade no mesmo desenho da Minha mesa e do Início da Central.
 // Cada cargo vê os cartões dos módulos que abre (financeiro, funil, conversas, agenda) e nada
-// além disso; valores em R$ só para quem vê valores. A ordem e o tamanho não mudam de cargo para
+// além disso; valores em € só para quem vê valores. A ordem e o tamanho não mudam de cargo para
 // cargo: o que muda é quais cartões entram.
 import React from 'react';
 import { AlertTriangle, ArrowUpRight, Calendar, Layers, MessageSquare, Package, ShieldCheck, TrendingUp, Wallet } from 'lucide-react';
@@ -10,11 +10,11 @@ import { Colunas, Pilula, Semicirculo } from './ui/Medidores';
 type Etapa = { id: string; label: string };
 export type IrDoPainel = { aba: (tab: string) => void; conversa: (contactId: string) => void; estoque: () => void };
 
-const brl = (v: number) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const brl = (v: number) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 const curto = (v: number) => {
   const n = Math.abs(v || 0);
-  if (n >= 1_000_000) return `R$ ${(v / 1_000_000).toFixed(1).replace('.', ',')} mi`;
-  if (n >= 10_000) return `R$ ${Math.round(v / 1000)} mil`;
+  if (n >= 1_000_000) return `€ ${(v / 1_000_000).toFixed(1).replace('.', ',')} mi`;
+  if (n >= 10_000) return `€ ${Math.round(v / 1000)} mil`;
   return brl(v);
 };
 const iniciais = (s: string) =>

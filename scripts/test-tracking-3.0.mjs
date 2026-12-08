@@ -241,11 +241,11 @@ try {
         }
         if (body.query.includes('FROM customer')) return Response.json([{results:[{customer:{id:cfg.customerId}}]}]);
         if (body.query.includes('FROM keyword_view')) return Response.json([{results:[{campaign:{id:'321',name:'Campanha fixture',status:'ENABLED'},
-          adGroupCriterion:{resourceName:'criterion/1',keyword:{text:'sapatos'}},customer:{currencyCode:'BRL'},segments:{date:'2026-12-01'},metrics:{costMicros:'31000000'}}]}]);
+          adGroupCriterion:{resourceName:'criterion/1',keyword:{text:'sapatos'}},customer:{currencyCode:'EUR'},segments:{date:'2026-12-01'},metrics:{costMicros:'31000000'}}]}]);
         if (!body.query.includes('FROM campaign ')) return Response.json([]);
         if (failSync) return new Response(null,{status:503});
         return Response.json([{results:[{campaign:{id:'321',name:'Campanha fixture',status:'ENABLED'},
-          customer:{currencyCode:'BRL'},segments:{date:'2026-12-01'},metrics:{costMicros:'123000000',clicks:'25'}}]}]);
+          customer:{currencyCode:'EUR'},segments:{date:'2026-12-01'},metrics:{costMicros:'123000000',clicks:'25'}}]}]);
       };
       try {
         for (let i=0;i<2;i++) assert.equal((await triggerProviderSync({provider:'google_ads'})).campaignsSynced,1);

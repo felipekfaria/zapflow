@@ -281,7 +281,7 @@ export function EquipeCargos({ cargos, recarregar, onToast, soDaUnidade = false 
             <label className="cg-hier-valor">
               <input type="checkbox" checked={editando.permissoes.verValores !== false} onChange={(e) => setEditando({ ...editando, permissoes: { ...editando.permissoes, verValores: e.target.checked } })} />
               <span>
-                <b>Vê valores em R$</b>
+                <b>Vê valores em €</b>
                 <small>Desligado: vê pedidos, propostas e contratos, mas os valores saem em branco (também na API).</small>
               </span>
             </label>
@@ -442,7 +442,7 @@ export function EquipeCargos({ cargos, recarregar, onToast, soDaUnidade = false 
                         <span>Vê a unidade toda</span>
                       );
                     })()}
-                    {c.permissoes.verValores === false && <span className="cg-sem-rs">sem R$</span>}
+                    {c.permissoes.verValores === false && <span className="cg-sem-rs">sem €</span>}
                   </div>
                   <div className="cg-perms" title={mods.map(([m, a]) => `${cat.modulos.find((x) => x.id === m)?.nome || m}: ${a.map((x) => NOME_ACAO[x]).join(', ')}`).join('\n')}>
                     {mods.slice(0, 8).map(([m, a]) => (

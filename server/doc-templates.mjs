@@ -532,8 +532,8 @@ export function registerDocTemplateRoutes(app, { callBYOK }) {
             `Cliente: ${contact.name} | WhatsApp: ${contact.phone} | Etapa: ${contact.stage} | Nicho: ${contact.niche}`,
             dossier.summary ? `Dossiê: ${dossier.summary}` : '',
             dossier.pain ? `Dor: ${dossier.pain}` : '',
-            product ? `Produto: ${product.name} (R$ ${product.price}) — ${product.description || ''}` : '',
-            orders.length ? `Pedidos: ${orders.map((o) => `${o.item_name} (R$ ${o.total_amount})`).join('; ')}` : '',
+            product ? `Produto: ${product.name} (€ ${product.price}) — ${product.description || ''}` : '',
+            orders.length ? `Pedidos: ${orders.map((o) => `${o.item_name} (€ ${o.total_amount})`).join('; ')}` : '',
             recentMsgs.length ? `Mensagens:\n${recentMsgs.map((m) => `[${m.sender}] ${m.body}`).join('\n')}` : '',
             instructions ? `Diretriz: ${instructions}` : '',
           ]

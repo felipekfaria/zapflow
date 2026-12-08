@@ -111,7 +111,7 @@ export function buildContactJourney(contactId) {
     events.push({
       at: p.created_at,
       type: 'proposal',
-      label: `Proposta “${p.title}” · ${p.status} · R$ ${Number(p.amount || 0).toFixed(0)}`,
+      label: `Proposta “${p.title}” · ${p.status} · € ${Number(p.amount || 0).toFixed(0)}`,
       ref: { proposalId: p.id },
     });
   }
@@ -119,7 +119,7 @@ export function buildContactJourney(contactId) {
     events.push({
       at: o.created_at,
       type: 'order',
-      label: `Pedido ${o.item_name} · R$ ${Number(o.total_amount || 0).toFixed(0)} · ${o.op_stage}`,
+      label: `Pedido ${o.item_name} · € ${Number(o.total_amount || 0).toFixed(0)} · ${o.op_stage}`,
       ref: { orderId: o.id },
     });
   }
@@ -265,7 +265,7 @@ export async function analyzeAgentIntel(agentName, { window = null, priorWindow 
   }
   delays.sort((a,b)=>a-b);
   const findings = [
-    {text:perf.messages+' respostas atribuídas a '+perf.contactsTouched+' contatos. '+orders.count+' pedidos posteriores ao atendimento, somando R$ '+orders.amount+' em pedidos criados.'},
+    {text:perf.messages+' respostas atribuídas a '+perf.contactsTouched+' contatos. '+orders.count+' pedidos posteriores ao atendimento, somando € '+orders.amount+' em pedidos criados.'},
     {text:gaps.length+' sinais explícitos de compra sem retorno registrado na amostra.'},
     ...(delays.length?[{text:'Mediana de resposta: '+Math.round((delays[Math.floor((delays.length-1)/2)]+delays[Math.floor(delays.length/2)])/120000)+' min em '+delays.length+' pares cliente/agente.'}]:[]),
     ...examples.slice(0,5).map(x=>({text:x.contact+' · '+x.kind+' · “'+(x.excerpt||x.reply)+'” (msgs '+x.relatedId+' / '+x.messageId+')'})),
@@ -313,7 +313,7 @@ export function recoveryOpportunities({ days = 5, limit = 20 } = {}) {
         ii ? `sinais: ${ii.intents.map((x) => x.label).join(', ')}` : 'sem intent tagueada nas msgs recentes',
       ],
       entities: [{ type: 'contact', id: s.id, name: s.name }],
-      impact: `Deal R$ ${Number(s.deal_value || 0).toFixed(0)} em risco de esfriar`,
+      impact: `Deal € ${Number(s.deal_value || 0).toFixed(0)} em risco de esfriar`,
       priority,
       action: `Follow-up personalizado citando o último contexto de ${s.name}`,
       limitations: 'Parado = heurística de last_message_at; não prova perda',
@@ -354,7 +354,7 @@ export function recoveryOpportunities({ days = 5, limit = 20 } = {}) {
         problem: 'Deal com valor e parado 5d+',
         evidence: [`stage=${h.stage}`, `deal=${h.deal_value}`],
         entities: [{ type: 'contact', id: h.id, name: h.name }],
-        impact: `R$ ${Number(h.deal_value || 0).toFixed(0)} aberto`,
+        impact: `€ ${Number(h.deal_value || 0).toFixed(0)} aberto`,
         priority: 'alta',
         action: 'Retomar com proposta/agenda objetiva',
         limitations: 'Sem garantia de fechamento',

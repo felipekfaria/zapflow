@@ -157,7 +157,7 @@ try {
   assert.equal(ren.length, 1, 'uma só tarefa de renovação');
   assert.equal(ren[0].dados.pct, 5);
   assert.equal(ren[0].dados.novoCents, 105000);
-  assert.match(ren[0].mensagem, /R\$\s?1\.050,00/);
+  assert.match(ren[0].mensagem, /€\s?1\.050,00/);
   assert.equal(ren[0].contratoId, ctrId);
   assert.ok((await ok('/api/avisos')).avisos.some((a) => a.tipo === 'renovacao' && /Bruno/.test(a.titulo)));
   const prop = await ok(`/api/pos-venda/${ren[0].id}/renovar`, { method: 'POST' });

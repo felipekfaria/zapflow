@@ -661,9 +661,9 @@ export async function processIncomingMessage(contactId, text, { live = false } =
                 : 'SEM ESTOQUE (NÃO OFERECER)';
       const varLabel =
         Array.isArray(p.variants) && p.variants.length > 0
-          ? ` | variações: ${p.variants.filter((v) => v.active !== false).map((v) => `${v.name} R$ ${v.price}`).join(', ')}`
+          ? ` | variações: ${p.variants.filter((v) => v.active !== false).map((v) => `${v.name} € ${v.price}`).join(', ')}`
           : '';
-      return `- ${p.name} [${p.category}] · R$ ${p.price}/${p.unit} · ${availLabel}${varLabel}: ${p.description}`;
+      return `- ${p.name} [${p.category}] · € ${p.price}/${p.unit} · ${availLabel}${varLabel}: ${p.description}`;
     })
     .join('\n');
 
@@ -769,7 +769,7 @@ ${combinados ? `Combinados da equipe com este cliente (siga sempre; são para vo
           : !p.track_stock || (p.available_stock ?? 0) > 0);
       const rec = products.find(canOffer);
       replyText = rec
-        ? `Perfeito, ${contact.name.split(' ')[0]}! Pelo que você me contou, o que melhor encaixa é "${rec.name}" (R$ ${rec.price}). Quer que eu já te envie a proposta detalhada ou prefere alinhar numa call rápida no Meet?`
+        ? `Perfeito, ${contact.name.split(' ')[0]}! Pelo que você me contou, o que melhor encaixa é "${rec.name}" (€ ${rec.price}). Quer que eu já te envie a proposta detalhada ou prefere alinhar numa call rápida no Meet?`
         : 'Perfeito! Me conta rapidinho qual seu objetivo principal para eu te passar a melhor opção.';
     } else {
       replyText = `Recebido, ${contact.name.split(' ')[0]}! Anotei tudo aqui no seu histórico. Me diz qual é a sua maior prioridade hoje para eu te indicar o melhor caminho?${live ? '' : ' (Configure sua chave BYOK em Conexões para ativar o LLM ao vivo.)'}`;
@@ -851,7 +851,7 @@ export async function generateProposalForContact(contactId, productId) {
   const contentMd =
     aiRes.ok && aiRes.text
       ? aiRes.text.trim()
-      : `# ${title}\n\n**Preparado por:** ${profile.businessName}\n**Para:** ${contact.name}\n\n## O que entendemos do seu cenário\n- **Necessidade:** ${dossier.pain || dossier.summary || 'Atendimento personalizado conforme conversa no WhatsApp.'}\n- **Objetivo / Urgência:** ${dossier.urgency || 'Início imediato'}\n\n## Oferta recomendada\n- **Solução:** ${product?.name || 'Projeto Sob Medida'}\n- **Descrição:** ${product?.description || 'Escopo personalizado.'}\n- **Investimento:** R$ ${amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}\n\n## Próximo passo\nResponda **"Fechado"** aqui no WhatsApp para iniciarmos hoje mesmo ou me avise o melhor horário para uma call rápida no Google Meet.`;
+      : `# ${title}\n\n**Preparado por:** ${profile.businessName}\n**Para:** ${contact.name}\n\n## O que entendemos do seu cenário\n- **Necessidade:** ${dossier.pain || dossier.summary || 'Atendimento personalizado conforme conversa no WhatsApp.'}\n- **Objetivo / Urgência:** ${dossier.urgency || 'Início imediato'}\n\n## Oferta recomendada\n- **Solução:** ${product?.name || 'Projeto Sob Medida'}\n- **Descrição:** ${product?.description || 'Escopo personalizado.'}\n- **Investimento:** € ${amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}\n\n## Próximo passo\nResponda **"Fechado"** aqui no WhatsApp para iniciarmos hoje mesmo ou me avise o melhor horário para uma call rápida no Google Meet.`;
 
   const id = uid('prop');
   const now = new Date().toISOString();

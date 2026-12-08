@@ -329,7 +329,7 @@ export async function triggerProviderSync({ provider, mode = 'incremental', peri
         db.prepare(`INSERT INTO campaigns (id,account_id,provider,external_id,name,status,utm_source,utm_medium,utm_campaign,data_source,is_paid,created_at,updated_at,currency)
           VALUES (?,?,?,?,?,?,?,'cpc',?,'api_sync',1,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,
           status=excluded.status, updated_at=excluded.updated_at, currency=excluded.currency`).run(id, acc.id, provider, String(row.id),
-          row.name, status, provider === 'google_ads' ? 'google' : 'meta', row.name, now, now, row.currency || test.account?.currency || 'BRL');
+          row.name, status, provider === 'google_ads' ? 'google' : 'meta', row.name, now, now, row.currency || test.account?.currency || 'EUR');
         if (row.metrics) {
           const m = row.metrics;
           let dimId = null;

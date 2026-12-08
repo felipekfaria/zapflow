@@ -413,7 +413,7 @@ export function aceitarProposta(propostaId, { canal = 'manual', quem = '', obser
       clienteId: p.contact_id,
       entidade: { tipo: 'contrato', id: contrato.id },
       tipo: 'contrato.criado',
-      resumo: `Contrato ${numero} criado: ${(total / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} em ${parcelas}x`,
+      resumo: `Contrato ${numero} criado: ${(total / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' })} em ${parcelas}x`,
       depois: { numero, total_cents: total, parcelas, itens: itens.length },
       autor,
     });

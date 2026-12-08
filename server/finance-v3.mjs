@@ -27,7 +27,7 @@ export function initFinanceV3Schema() {
       id TEXT PRIMARY KEY,
       name TEXT NOT NULL,
       kind TEXT NOT NULL DEFAULT 'checking', -- 'checking' | 'cash' | 'card' | 'wallet' | 'pix'
-      currency TEXT NOT NULL DEFAULT 'BRL',
+      currency TEXT NOT NULL DEFAULT 'EUR',
       initial_balance_cents INTEGER NOT NULL DEFAULT 0,
       active INTEGER NOT NULL DEFAULT 1,
       created_at TEXT NOT NULL
@@ -109,7 +109,7 @@ export function initFinanceV3Schema() {
       fee_cents INTEGER NOT NULL DEFAULT 0,
       tax_cents INTEGER NOT NULL DEFAULT 0,
       refunded_cents INTEGER NOT NULL DEFAULT 0,
-      currency TEXT NOT NULL DEFAULT 'BRL',
+      currency TEXT NOT NULL DEFAULT 'EUR',
       fx_rate REAL NOT NULL DEFAULT 1,
       competence_date TEXT NOT NULL,
       due_date TEXT NOT NULL,
@@ -213,7 +213,7 @@ function seedFinanceDefaults() {
       'acc_main',
       'Conta Principal',
       'checking',
-      'BRL',
+      'EUR',
       0,
       now
     );
@@ -221,7 +221,7 @@ function seedFinanceDefaults() {
       'acc_cash',
       'Caixa Operacional',
       'cash',
-      'BRL',
+      'EUR',
       0,
       now
     );
@@ -263,7 +263,7 @@ export function migrateLegacyFinanceToV3() {
       `INSERT INTO fin_entries
        (id, entry_type, status, title, description, category_id, category_name, cost_type, account_id, contact_id, order_id, origin_type, origin_ref_id,
         amount_cents, paid_cents, refunded_cents, currency, fx_rate, competence_date, due_date, paid_at, created_by, created_at, updated_at)
-       VALUES (?, 'income', ?, ?, ?, 'cat_sales', 'Vendas & Pedidos', 'revenue', 'acc_main', ?, ?, 'order', ?, ?, ?, ?, 'BRL', 1, ?, ?, ?, 'migration', ?, ?)`
+       VALUES (?, 'income', ?, ?, ?, 'cat_sales', 'Vendas & Pedidos', 'revenue', 'acc_main', ?, ?, 'order', ?, ?, ?, ?, 'EUR', 1, ?, ?, ?, 'migration', ?, ?)`
     ).run(
       uid('fent'),
       status,
@@ -294,7 +294,7 @@ export function migrateLegacyFinanceToV3() {
       `INSERT INTO fin_entries
        (id, entry_type, status, title, description, category_name, cost_type, account_id, origin_type, origin_ref_id,
         amount_cents, paid_cents, currency, fx_rate, competence_date, due_date, paid_at, created_by, created_at, updated_at)
-       VALUES (?, 'expense', 'paid', ?, '', ?, 'operational', 'acc_main', 'legacy_expense', ?, ?, ?, 'BRL', 1, ?, ?, ?, 'migration', ?, ?)`
+       VALUES (?, 'expense', 'paid', ?, '', ?, 'operational', 'acc_main', 'legacy_expense', ?, ?, ?, 'EUR', 1, ?, ?, ?, 'migration', ?, ?)`
     ).run(uid('fent'), e.title, e.category || 'Operacional', e.id, amountCents, amountCents, dt, dt, e.created_at || now, e.created_at || now, now);
   }
 }
@@ -334,7 +334,7 @@ export function syncOrderToFinance(order) {
     `INSERT INTO fin_entries
      (id, entry_type, status, title, description, category_id, category_name, cost_type, account_id, contact_id, order_id, origin_type, origin_ref_id,
       amount_cents, paid_cents, refunded_cents, currency, fx_rate, competence_date, due_date, paid_at, created_by, created_at, updated_at)
-     VALUES (?, 'income', ?, ?, ?, 'cat_sales', 'Vendas & Pedidos', 'revenue', 'acc_main', ?, ?, 'order', ?, ?, ?, ?, 'BRL', 1, ?, ?, ?, 'order_sync', ?, ?)`
+     VALUES (?, 'income', ?, ?, ?, 'cat_sales', 'Vendas & Pedidos', 'revenue', 'acc_main', ?, ?, 'order', ?, ?, ?, ?, 'EUR', 1, ?, ?, ?, 'order_sync', ?, ?)`
   ).run(
     id,
     isPaid ? 'paid' : 'pending',
@@ -367,7 +367,7 @@ export function syncLegacyExpenseToFinance(exp) {
     `INSERT INTO fin_entries
      (id, entry_type, status, title, description, category_name, cost_type, account_id, origin_type, origin_ref_id,
       amount_cents, paid_cents, currency, fx_rate, competence_date, due_date, paid_at, created_by, created_at, updated_at)
-     VALUES (?, 'expense', 'paid', ?, '', ?, 'operational', 'acc_main', 'legacy_expense', ?, ?, ?, 'BRL', 1, ?, ?, ?, 'expense_sync', ?, ?)`
+     VALUES (?, 'expense', 'paid', ?, '', ?, 'operational', 'acc_main', 'legacy_expense', ?, ?, ?, 'EUR', 1, ?, ?, ?, 'expense_sync', ?, ?)`
   ).run(id, exp.title, exp.category || 'Operacional', exp.id, amountCents, amountCents, dt, dt, exp.created_at || now, exp.created_at || now, now);
   return id;
 }
@@ -400,11 +400,11 @@ export function createFinancialEntry(payload = {}, { actor = 'owner' } = {}) {
   const title = String(payload.title || '').trim();
   if (!title) throw new Error('Informe a descrição do lançamento.');
 
-  const currency = String(payload.currency || 'BRL').toUpperCase();
+  const currency = String(payload.currency || 'EUR').toUpperCase();
   const fx = payload.fx_rate ? Number(payload.fx_rate) : getFxRate(currency)?.rate || 1;
   const origCents = payload.amount_cents !== undefined ? Math.round(Number(payload.amount_cents)) : toCents(payload.amount || 0);
   if (!(origCents > 0)) throw new Error('O valor do lançamento deve ser maior que zero.');
-  const amountCents = currency === 'BRL' ? origCents : Math.round(origCents * fx);
+  const amountCents = currency === 'EUR' ? origCents : Math.round(origCents * fx);
 
   const discountCents = payload.discount_cents !== undefined ? Math.round(Number(payload.discount_cents)) : toCents(payload.discount || 0);
   const feeCents = payload.fee_cents !== undefined ? Math.round(Number(payload.fee_cents)) : toCents(payload.fee || 0);
@@ -547,7 +547,7 @@ export function registerEntryPayment(entryId, { amount, amount_cents, account_id
   if (remaining === 0) throw new Error('Este lançamento já está quitado.');
   if (!(payCents > 0)) throw new Error('Informe um valor de pagamento maior que zero.');
   if (payCents > remaining) {
-    throw new Error(`Valor (R$ ${(payCents / 100).toFixed(2)}) excede o saldo em aberto (R$ ${(remaining / 100).toFixed(2)}).`);
+    throw new Error(`Valor (€ ${(payCents / 100).toFixed(2)}) excede o saldo em aberto (€ ${(remaining / 100).toFixed(2)}).`);
   }
 
   const now = new Date().toISOString();
@@ -636,7 +636,7 @@ export function createAccountTransfer({ fromAccountId, toAccountId, amount, amou
     `INSERT INTO fin_entries
      (id, entry_type, status, title, description, category_name, cost_type, account_id, transfer_group_id, origin_type, origin_ref_id,
       amount_cents, paid_cents, currency, fx_rate, competence_date, due_date, paid_at, created_by, created_at, updated_at)
-     VALUES (?, ?, 'paid', ?, ?, 'Transferência entre contas', 'transfer', ?, ?, 'transfer', ?, ?, ?, 'BRL', 1, ?, ?, ?, ?, ?, ?)`
+     VALUES (?, ?, 'paid', ?, ?, 'Transferência entre contas', 'transfer', ?, ?, 'transfer', ?, ?, ?, 'EUR', 1, ?, ?, ?, ?, ?, ?)`
   );
   ins.run(outId, 'transfer_out', `Transferência para ${toAcc.name}`, note, fromAcc.id, groupId, groupId, cents, cents, dt, dt, now, actor, now, now);
   ins.run(inId, 'transfer_in', `Transferência de ${fromAcc.name}`, note, toAcc.id, groupId, groupId, cents, cents, dt, dt, now, actor, now, now);
@@ -778,7 +778,7 @@ export function generateContractEntries(contractId, { actor = 'owner' } = {}) {
       `INSERT INTO fin_entries
        (id, entry_type, status, title, description, category_id, category_name, cost_type, account_id, cost_center_id, project_id, contact_id, supplier_id, contract_id,
         origin_type, origin_ref_id, amount_cents, paid_cents, currency, fx_rate, competence_date, due_date, installment_no, installment_total, recurrence_rule, recurrence_group_id, created_by, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'acc_main', ?, ?, ?, ?, ?, 'contract', ?, ?, 0, 'BRL', 1, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'acc_main', ?, ?, ?, ?, ?, 'contract', ?, ?, 0, 'EUR', 1, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).run(
       id,
       entryType,
@@ -1312,7 +1312,7 @@ function computeFinancialOverviewAgora({ days = 30, period = 'monthly' } = {}) {
 // IMPORTADOR FINANCEIRO (CSV / XLSX / OFX) + CONCILIAÇÃO SEM AUTO-ASSUMIR AMBÍGUOS
 // ============================================================================
 function parseBrMoney(raw) {
-  const s = String(raw || '').trim().replace(/[R$\s]/g, '');
+  const s = String(raw || '').trim().replace(/[€\s]/g, '');
   if (!s) return null;
   const neg = s.startsWith('-') || (s.startsWith('(') && s.endsWith(')'));
   const clean = s.replace(/[()+-]/g, '');
@@ -1611,16 +1611,16 @@ export function getCostOptimization({ days = 30 } = {}) {
       recommendations.push({
         area: 'campanhas',
         severity: 'high',
-        title: `Campanha "${c.name}" gastou R$ ${c.mediaSpendBrl.toFixed(2)} sem receita atribuída`,
-        evidence: `Leads: ${c.leads} · Vendas: ${c.sales} · Custo de IA nos leads: R$ ${c.aiCostBrl.toFixed(2)}.`,
+        title: `Campanha "${c.name}" gastou € ${c.mediaSpendBrl.toFixed(2)} sem receita atribuída`,
+        evidence: `Leads: ${c.leads} · Vendas: ${c.sales} · Custo de IA nos leads: € ${c.aiCostBrl.toFixed(2)}.`,
         action: 'Revisar segmentação, criativos ou gargalo de atendimento antes de manter a verba.',
       });
     } else if (c.contributionMarginBrl < 0 && c.totalCostBrl > 0) {
       recommendations.push({
         area: 'campanhas',
         severity: 'medium',
-        title: `Margem negativa em "${c.name}" (R$ ${c.contributionMarginBrl.toFixed(2)})`,
-        evidence: `Receita R$ ${c.attributedRevenueBrl.toFixed(2)} vs Mídia+IA R$ ${c.totalCostBrl.toFixed(2)}.`,
+        title: `Margem negativa em "${c.name}" (€ ${c.contributionMarginBrl.toFixed(2)})`,
+        evidence: `Receita € ${c.attributedRevenueBrl.toFixed(2)} vs Mídia+IA € ${c.totalCostBrl.toFixed(2)}.`,
         action: 'Comparar ROAS aparente contra margem líquida considerando custo de atendimento.',
       });
     }
@@ -1632,7 +1632,7 @@ export function getCostOptimization({ days = 30 } = {}) {
         area: 'projetos',
         severity: 'medium',
         title: `Projeto "${p.name}" com margem baixa (${p.marginPct}%)`,
-        evidence: `Receita R$ ${p.revenueBrl.toFixed(2)} · Custos diretos + IA R$ ${p.totalCostBrl.toFixed(2)}.`,
+        evidence: `Receita € ${p.revenueBrl.toFixed(2)} · Custos diretos + IA € ${p.totalCostBrl.toFixed(2)}.`,
         action: 'Revisar escopo, horas/fornecedores e consumo de IA alocado ao projeto.',
       });
     }
@@ -1642,8 +1642,8 @@ export function getCostOptimization({ days = 30 } = {}) {
     recommendations.push({
       area: 'caixa',
       severity: 'high',
-      title: `R$ ${overview.summary.apOverdueBrl.toFixed(2)} em contas a pagar vencidas`,
-      evidence: `Total a pagar em aberto: R$ ${overview.summary.apOpenBrl.toFixed(2)}.`,
+      title: `€ ${overview.summary.apOverdueBrl.toFixed(2)} em contas a pagar vencidas`,
+      evidence: `Total a pagar em aberto: € ${overview.summary.apOpenBrl.toFixed(2)}.`,
       action: 'Regularizar títulos vencidos para evitar juros e multas.',
     });
   }

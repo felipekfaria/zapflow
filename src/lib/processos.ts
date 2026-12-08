@@ -156,5 +156,5 @@ export const dataCurta = (iso?: string | null) => {
   const [, m, d] = iso.slice(0, 10).split('-');
   return `${d}/${m}`;
 };
-export const reais = (c: number) => (Number(c || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+export const reais = (c: number) => (Number(c || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' });
 export const hojeIso = () => new Date().toLocaleDateString('en-CA');

@@ -52,10 +52,10 @@ type Periodo = 'hoje' | '7d' | '30d';
 
 const brl = (v: number) =>
   v >= 1_000_000
-    ? `R$ ${(v / 1_000_000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`
+    ? `€ ${(v / 1_000_000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`
     : v >= 10_000
-      ? `R$ ${(v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} mil`
-      : v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+      ? `€ ${(v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} mil`
+      : v.toLocaleString('pt-BR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 const num = (v: number) => v.toLocaleString('pt-BR');
 const ROTULO_PERIODO: Record<Periodo, string> = { hoje: 'hoje', '7d': 'em 7 dias', '30d': 'em 30 dias' };
 
@@ -476,7 +476,7 @@ function MetaEditor({ atual, onSalvar, onFechar }: { atual: number; onSalvar: (v
         }
       }}
     >
-      <input className="input" autoFocus inputMode="decimal" value={v} onChange={(e) => setV(e.target.value)} placeholder="R$ por mês" aria-label="Meta do mês em reais" onKeyDown={(e) => e.key === 'Escape' && onFechar()} />
+      <input className="input" autoFocus inputMode="decimal" value={v} onChange={(e) => setV(e.target.value)} placeholder="€ por mês" aria-label="Meta do mês em reais" onKeyDown={(e) => e.key === 'Escape' && onFechar()} />
       <button type="submit" className="pg-btn is-primario">
         Ok
       </button>

@@ -57,7 +57,7 @@ const TEMP_LABEL: Record<string, string> = {
 };
 
 function brl(v: number): string {
-  return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' });
 }
 
 function fmtDate(iso?: string | null): string {

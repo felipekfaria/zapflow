@@ -335,7 +335,7 @@ export async function rodarRegrasDeTempo() {
         .prepare("SELECT id, contact_id, due_date, amount_cents, paid_cents FROM fin_entries WHERE entry_type = 'income' AND contact_id IS NOT NULL AND status NOT IN ('paid','canceled','refunded') AND due_date <= ?")
         .all(limite);
       for (const p of parcelas) {
-        const valor = ((Number(p.amount_cents) - Number(p.paid_cents || 0)) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const valor = ((Number(p.amount_cents) - Number(p.paid_cents || 0)) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' });
         if (await disparar(r, `parcela:${p.id}`, { clienteId: p.contact_id, data: p.due_date, valor })) n += 1;
       }
     }

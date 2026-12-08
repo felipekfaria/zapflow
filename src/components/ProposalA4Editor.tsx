@@ -97,7 +97,7 @@ export function ProposalA4Editor({ proposal, contact, systemName = 'Eleven Mídi
       '{{cliente.telefone}}': contact?.phone || 'Não informado',
       '{{cliente.etapa}}': contact?.stage || 'proposta',
       '{{proposta.titulo}}': proposal.title,
-      '{{proposta.valor}}': Number(proposal.amount || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
+      '{{proposta.valor}}': Number(proposal.amount || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' }),
       '{{proposta.data}}': created.toLocaleDateString('pt-BR'),
       '{{proposta.validade}}': validUntil.toLocaleDateString('pt-BR'),
       '{{proposta.codigo}}': proposal.id.toUpperCase().slice(0, 12),

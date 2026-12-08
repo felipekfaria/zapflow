@@ -5,7 +5,7 @@ import { ArrowRight, Building2, ChevronDown, MapPin, MapPinOff, Megaphone, Pause
 import { MapaVivo, type PontoMapa, type UnidadeMapa } from './MapaVivo';
 import { carregarRede } from '../lib/rede';
 
-const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 const num = (v: number) => v.toLocaleString('pt-BR');
 const PRECISAO: Record<string, string> = { endereco: 'endereço exato', rua: 'pela rua', manual: 'marcado à mão', cep: 'pelo CEP', cidade: 'centro da cidade', estado: 'pelo estado', ddd: 'pelo DDD' };
 const COR_ABERTO = '#f59e0b';
@@ -500,7 +500,7 @@ function PainelCampanhas({ clientes, atual, onEscolher, onFechar }: { clientes: 
         <select value={ordem} onChange={(e) => setOrdem(e.target.value as typeof ordem)} aria-label="Ordenar">
           <option value="clientes">Mais clientes</option>
           <option value="conversao">Mais conversão</option>
-          <option value="valor">Mais R$</option>
+          <option value="valor">Mais €</option>
         </select>
       </div>
       <ul className="ms-lista">

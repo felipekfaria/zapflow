@@ -12,7 +12,7 @@ type Visao = { itens: Item[]; unidades: Un[] };
 type Regra = { chave: string; empresa: unknown; travado: boolean };
 type Form = { id?: string; nome: string; categoria: string; preco: string; tipo: string; descricao: string };
 
-const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' });
 const vazio: Form = { nome: '', categoria: '', preco: '', tipo: 'service', descricao: '' };
 
 export function CatalogoEmpresa({ onToast }: { onToast: (m: string) => void }) {
@@ -95,7 +95,7 @@ export function CatalogoEmpresa({ onToast }: { onToast: (m: string) => void }) {
         <form className="ce-form" onSubmit={salvar}>
           <input className="input" aria-label="Nome do item" placeholder="Nome do item" value={form?.nome || ''} onChange={(e) => setForm({ ...form!, nome: e.target.value })} autoFocus maxLength={120} />
           <input className="input" aria-label="Categoria" placeholder="Categoria" value={form?.categoria || ''} onChange={(e) => setForm({ ...form!, categoria: e.target.value })} maxLength={60} />
-          <input className="input num" aria-label="Preço da empresa" placeholder="Preço (R$)" inputMode="decimal" value={form?.preco || ''} onChange={(e) => setForm({ ...form!, preco: e.target.value })} />
+          <input className="input num" aria-label="Preço da empresa" placeholder="Preço (€)" inputMode="decimal" value={form?.preco || ''} onChange={(e) => setForm({ ...form!, preco: e.target.value })} />
           <select className="input" aria-label="Tipo" value={form?.tipo || 'service'} onChange={(e) => setForm({ ...form!, tipo: e.target.value })}>
             <option value="service">Serviço</option>
             <option value="physical">Produto</option>

@@ -62,7 +62,7 @@ aoAbrirUnidade(() => {
 });
 
 const erro = (status, msg) => Object.assign(new Error(msg), { statusCode: status });
-const reais = (c) => (Number(c || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const reais = (c) => (Number(c || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' });
 const dataBr = (iso) => (iso ? String(iso).slice(0, 10).split('-').reverse().join('/') : '');
 const centavos = (reaisValor) => Math.round(Number(reaisValor || 0) * 100);
 const fmtQtd = (q) => String(roundQty(q)).replace('.', ',');

@@ -88,7 +88,7 @@ const DOC_TYPE_META: Record<DocType, { label: string; plural: string; icon: Reac
   aviso: { label: 'Aviso', plural: 'Avisos', icon: <Bell size={14} /> },
 };
 
-const money = (value: number) => Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const money = (value: number) => Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' });
 const date = (value: string) => new Date(value).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
 const initials = (name: string) => {
   const parts = String(name || 'CL').trim().split(/\s+/).filter(Boolean);
@@ -743,7 +743,7 @@ export function ProposalsModule({
               </label>
               {draft.doc_type !== 'aviso' && (
                 <label>
-                  Valor (R$) {draft.mode === 'ai' ? '(auto)' : ''}
+                  Valor (€) {draft.mode === 'ai' ? '(auto)' : ''}
                   <input
                     required={draft.mode === 'manual'}
                     type="number"

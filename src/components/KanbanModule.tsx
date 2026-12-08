@@ -46,7 +46,7 @@ import { emitZapFlowSync } from '../lib/liveSync';
 const KANBAN_MIME = 'application/x-zapflow-kanban';
 
 const fmtMoney = (v: number) =>
-  Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
+  Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 });
 
 const fmtDateTime = (iso?: string | null) => {
   if (!iso) return '—';

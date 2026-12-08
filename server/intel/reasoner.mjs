@@ -971,7 +971,7 @@ function buildEvidence(traces) {
     if (t.tool === 'search_contacts') found.push(`${d.count || 0} contatos na busca`);
     if (t.tool === 'ops_snapshot') {
       found.push(`${d.totalContacts} contatos · ${d.orderCount} pedidos`);
-      calculated.push(`Receita pedidos R$ ${Number(d.orderSum || 0).toFixed(0)}`);
+      calculated.push(`Receita pedidos € ${Number(d.orderSum || 0).toFixed(0)}`);
     }
     if (t.tool === 'stale_leads') found.push(`${(d.leads || []).length} leads parados (${d.days}d)`);
     if (t.tool === 'campaign_stats') found.push(`${(d.campaigns || []).length} campanhas agregadas`);
@@ -1023,7 +1023,7 @@ function buildEvidence(traces) {
       if (d.unavailable) missing.push(d.unavailable);
     }
     if (t.tool === 'agent_performance') {
-      found.push(`Agente ${d.agent}: ${d.contactsTouched || 0} contatos · pedidos R$ ${Number(d.orderRevenue || 0).toFixed(0)}`);
+      found.push(`Agente ${d.agent}: ${d.contactsTouched || 0} contatos · pedidos € ${Number(d.orderRevenue || 0).toFixed(0)}`);
     }
     if (t.tool === 'compare_periods') {
       const c = d.current?.metrics || {};
@@ -1235,7 +1235,7 @@ function synthesize(question, traces, context, interp, meta) {
           ? 'Próximo passo sugerido: revisar a última conversa e preparar um retorno específico; confirme antes de enviar.'
           : 'Próximo passo sugerido: iniciar contato e registrar a necessidade antes de propor ou agendar.';
     parts.push(
-      `${c.name} está em ${c.stage || 'estágio não informado'}${c.dealValue ? `, com negócio de ${Number(c.dealValue).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}` : ''}.`,
+      `${c.name} está em ${c.stage || 'estágio não informado'}${c.dealValue ? `, com negócio de ${Number(c.dealValue).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' })}` : ''}.`,
       last ? `Última mensagem registrada: ${String(last.body || '').slice(0, 180)}` : 'Não há mensagens registradas para avaliar a conversa.',
       data.client.proposals?.length ? `${data.client.proposals.length} proposta(s) registrada(s).` : 'Nenhuma proposta registrada.',
       data.client.meetings?.length ? `${data.client.meetings.length} reunião(ões) registrada(s).` : 'Nenhuma reunião registrada.',
@@ -1246,7 +1246,7 @@ function synthesize(question, traces, context, interp, meta) {
     const o = c.origin || {};
     if (/\b(deal|valor|negocio|negócio)\b/.test(ql)) {
       parts.push(
-        `**${c.name}** · deal value: R$ ${Number(c.dealValue || 0).toFixed(2)}`,
+        `**${c.name}** · deal value: € ${Number(c.dealValue || 0).toFixed(2)}`,
         `Estágio: ${c.stage}`
       );
     } else if (/\b(origem|utm)\b/.test(ql)) {
@@ -1310,7 +1310,7 @@ function synthesize(question, traces, context, interp, meta) {
     const s = data.snapshot;
     parts.push(
       '',
-      `Funil: ${s.totalContacts} contatos · ${s.msgCount} msgs · ${s.orderCount} pedidos · R$ ${Number(s.orderSum || 0).toFixed(0)}`,
+      `Funil: ${s.totalContacts} contatos · ${s.msgCount} msgs · ${s.orderCount} pedidos · € ${Number(s.orderSum || 0).toFixed(0)}`,
       ...Object.entries(s.byStage || {}).map(([k, v]) => `· ${k}: ${v}`),
       s.staleCount ? `${s.staleCount} leads parados (7d+)` : null
     );
@@ -1334,7 +1334,7 @@ function synthesize(question, traces, context, interp, meta) {
         .slice(0, 8)
         .map(
           (c) =>
-            `· ${c.campaign}: ${c.leads} leads · ${c.won} fechados · R$ ${Number(c.orderRevenue || 0).toFixed(0)}`
+            `· ${c.campaign}: ${c.leads} leads · ${c.won} fechados · € ${Number(c.orderRevenue || 0).toFixed(0)}`
         )
     );
   }
@@ -1342,7 +1342,7 @@ function synthesize(question, traces, context, interp, meta) {
     parts.push(
       '',
       'Top compradores:',
-      ...data.buyers.slice(0, 8).map((b) => `· ${b.name}: R$ ${Number(b.revenue || 0).toFixed(0)}`)
+      ...data.buyers.slice(0, 8).map((b) => `· ${b.name}: € ${Number(b.revenue || 0).toFixed(0)}`)
     );
   }
   if (data.objections?.ranked?.length) {
@@ -1370,7 +1370,7 @@ function synthesize(question, traces, context, interp, meta) {
     parts.push(
       '',
       'Oportunidades:',
-      ...(o.valuedOpen || []).slice(0, 8).map((c) => `· ${c.name} · ${c.stage} · R$ ${Number(c.deal_value || 0).toFixed(0)}`),
+      ...(o.valuedOpen || []).slice(0, 8).map((c) => `· ${c.name} · ${c.stage} · € ${Number(c.deal_value || 0).toFixed(0)}`),
       (o.stale5d || []).length ? `${o.stale5d.length} parados 5d+` : null,
       (o.proposalsNoReply || []).length ? `${o.proposalsNoReply.length} propostas sem reply` : null
     );
@@ -1381,7 +1381,7 @@ function synthesize(question, traces, context, interp, meta) {
       '',
       'Diagnóstico da operação (dados reais):',
       d.snapshot
-        ? `${d.snapshot.totalContacts} contatos · ${d.snapshot.orderCount} pedidos · R$ ${Number(d.snapshot.orderSum || 0).toFixed(0)}`
+        ? `${d.snapshot.totalContacts} contatos · ${d.snapshot.orderCount} pedidos · € ${Number(d.snapshot.orderSum || 0).toFixed(0)}`
         : null,
       d.conversionRatePct != null ? `Fechados: ${d.conversionRatePct}% da base` : null,
       d.campaigns?.[0] ? `Top origem: ${d.campaigns[0].campaign} (${d.campaigns[0].leads} leads)` : null,
@@ -1405,7 +1405,7 @@ function synthesize(question, traces, context, interp, meta) {
       'Campanhas de Mídia Paga (Rastreamento 3.0):',
       ...data.paidCampaigns.slice(0, 8).map(
         (c) =>
-          `· ${c.name} [${c.provider}]: gasto R$ ${Number(c.financial?.spend || 0).toFixed(2)} · ${c.observedMetrics?.leads || 0} leads · ${c.observedMetrics?.sales || 0} vendas · receita líq. R$ ${Number(c.observedMetrics?.netRevenue || 0).toFixed(2)}${c.financial?.roas != null ? ` · ROAS ${c.financial.roas}x` : ''}`
+          `· ${c.name} [${c.provider}]: gasto € ${Number(c.financial?.spend || 0).toFixed(2)} · ${c.observedMetrics?.leads || 0} leads · ${c.observedMetrics?.sales || 0} vendas · receita líq. € ${Number(c.observedMetrics?.netRevenue || 0).toFixed(2)}${c.financial?.roas != null ? ` · ROAS ${c.financial.roas}x` : ''}`
       )
     );
   }
@@ -1414,8 +1414,8 @@ function synthesize(question, traces, context, interp, meta) {
     parts.push(
       '',
       `Dossiê da Campanha "${c.name}" (${c.provider}):`,
-      `· Investimento: R$ ${Number(c.financial?.spend || 0).toFixed(2)} · Leads: ${c.observedMetrics?.leads || 0} · Vendas: ${c.observedMetrics?.sales || 0} · Receita líquida: R$ ${Number(c.observedMetrics?.netRevenue || 0).toFixed(2)}`,
-      c.financial?.cpl != null ? `· CPL: R$ ${c.financial.cpl} · CPA: ${c.financial.cpa ?? '—'} · ROAS: ${c.financial.roas ?? '—'}x` : null
+      `· Investimento: € ${Number(c.financial?.spend || 0).toFixed(2)} · Leads: ${c.observedMetrics?.leads || 0} · Vendas: ${c.observedMetrics?.sales || 0} · Receita líquida: € ${Number(c.observedMetrics?.netRevenue || 0).toFixed(2)}`,
+      c.financial?.cpl != null ? `· CPL: € ${c.financial.cpl} · CPA: ${c.financial.cpa ?? '—'} · ROAS: ${c.financial.roas ?? '—'}x` : null
     );
   }
   if (data.revenueLeakage?.length) {
@@ -1441,7 +1441,7 @@ function synthesize(question, traces, context, interp, meta) {
       `Relatórios importados (${data.importedReports.length}):`,
       ...data.importedReports.slice(0,5).flatMap(r=>[
         `· ${r.filename} · ${r.platform} · ${r.valid_rows} linhas · ${r.status}`,
-        ...(r.campaigns || []).slice(0,5).map(c=>`  ${c.name}: ${c.observedMetrics.sales} vendas atribuídas no CRM, receita líquida acumulada de R$ ${c.observedMetrics.netRevenue}.`)
+        ...(r.campaigns || []).slice(0,5).map(c=>`  ${c.name}: ${c.observedMetrics.sales} vendas atribuídas no CRM, receita líquida acumulada de € ${c.observedMetrics.netRevenue}.`)
       ])
     );
   }
@@ -1451,16 +1451,16 @@ function synthesize(question, traces, context, interp, meta) {
     parts.push(
       '',
       `Comparação de atribuição (${data.attributionCompare.windowDays}d):`,
-      `· Primeira origem: ${ft.byCampaign?.slice(0, 3).map((x) => `${x.name} (R$ ${x.netRevenue})`).join(', ') || 'sem vendas atribuídas'}`,
-      `· Última paga: ${lp.byCampaign?.slice(0, 3).map((x) => `${x.name} (R$ ${x.netRevenue})`).join(', ') || 'sem vendas atribuídas'}`
+      `· Primeira origem: ${ft.byCampaign?.slice(0, 3).map((x) => `${x.name} (€ ${x.netRevenue})`).join(', ') || 'sem vendas atribuídas'}`,
+      `· Última paga: ${lp.byCampaign?.slice(0, 3).map((x) => `${x.name} (€ ${x.netRevenue})`).join(', ') || 'sem vendas atribuídas'}`
     );
   }
   if (data.budgetSimulation?.allocations?.length) {
     parts.push(
       '',
-      `Simulação de orçamento (total R$ ${data.budgetSimulation.simulatedBudget}):`,
+      `Simulação de orçamento (total € ${data.budgetSimulation.simulatedBudget}):`,
       ...data.budgetSimulation.allocations.slice(0, 5).map(
-        (a) => `· ${a.campaignName}: atual R$ ${a.currentSpend} → sugerido R$ ${a.suggestedSpend} (${a.delta >= 0 ? '+' : ''}${a.delta}) · ${a.rationale}`
+        (a) => `· ${a.campaignName}: atual € ${a.currentSpend} → sugerido € ${a.suggestedSpend} (${a.delta >= 0 ? '+' : ''}${a.delta}) · ${a.rationale}`
       ),
       `Obs.: ${data.budgetSimulation.disclaimer}`
     );
@@ -1535,14 +1535,14 @@ function synthesize(question, traces, context, interp, meta) {
     const a = data.agentPerf;
     parts.push(
       '',
-      `Desempenho · ${a.agent}: ${a.contactsTouched} contatos · pedidos R$ ${Number(a.orderRevenue || 0).toFixed(0)}`,
+      `Desempenho · ${a.agent}: ${a.contactsTouched} contatos · pedidos € ${Number(a.orderRevenue || 0).toFixed(0)}`,
       ...(a.contacts || []).slice(0, 8).map((c) => `· ${c.name} · ${c.stage} · ${c.msgs} msgs`)
     );
   }
   if (data.periodCompare) {
     const p = data.periodCompare;
     const fmt = (m) =>
-      `${m?.contacts ?? 0} contatos · ${m?.orders ?? 0} pedidos · R$ ${Number(m?.orderRevenue || 0).toFixed(0)} · ${m?.messages ?? 0} msgs`;
+      `${m?.contacts ?? 0} contatos · ${m?.orders ?? 0} pedidos · € ${Number(m?.orderRevenue || 0).toFixed(0)} · ${m?.messages ?? 0} msgs`;
     parts.push(
       '',
       `Comparação de períodos${p.label ? ` (${p.label})` : ''}:`,
@@ -1561,11 +1561,11 @@ function synthesize(question, traces, context, interp, meta) {
         .slice(0, 6)
         .map(
           (c) =>
-            `· ${c.campaign}: ${c.leads} leads · ${c.won} fechados · pedidos R$ ${Number(c.orderRevenue || 0).toFixed(0)}`
+            `· ${c.campaign}: ${c.leads} leads · ${c.won} fechados · pedidos € ${Number(c.orderRevenue || 0).toFixed(0)}`
         ),
       ...(x.orders || [])
         .slice(0, 6)
-        .map((o) => `· pedido ${o.item}: R$ ${Number(o.amount || 0).toFixed(0)} · ${o.contactName} · campanha ${o.campaign || '—'} · atendimento ${o.agents || 'sem registro'}`),
+        .map((o) => `· pedido ${o.item}: € ${Number(o.amount || 0).toFixed(0)} · ${o.contactName} · campanha ${o.campaign || '—'} · atendimento ${o.agents || 'sem registro'}`),
       x.note || null
     );
   }
@@ -1642,7 +1642,7 @@ function synthesize(question, traces, context, interp, meta) {
       '',
       'Diagnóstico operacional:',
       d.snapshot
-        ? `${d.snapshot.totalContacts} contatos · ${d.snapshot.orderCount} pedidos · R$ ${Number(d.snapshot.orderSum || 0).toFixed(0)} · fechados ${d.conversionRatePct ?? '—'}%`
+        ? `${d.snapshot.totalContacts} contatos · ${d.snapshot.orderCount} pedidos · € ${Number(d.snapshot.orderSum || 0).toFixed(0)} · fechados ${d.conversionRatePct ?? '—'}%`
         : null,
       `Intenção tagueada: ${d.purchaseIntentContacts} · contradições: ${d.contradictions}`,
       ...(d.learnings || []).map(k=>'Memória anterior para revisão: '+k.title+' ('+k.id+')'),
@@ -1660,10 +1660,10 @@ function synthesize(question, traces, context, interp, meta) {
       parts.push(`Sem pedidos registrados ${label} no catálogo.`);
     } else {
       parts.push(
-        `Vendas ${label}: ${cs.totalOrders} pedido(s) (${cs.totalUnitsSold} un.) · Receita R$ ${cs.totalRevenueBrl.toFixed(2)} · Custo apurado dos pedidos R$ ${cs.totalCostBrl.toFixed(2)} · Lucro bruto R$ ${cs.grossProfitBrl.toFixed(2)}.`
+        `Vendas ${label}: ${cs.totalOrders} pedido(s) (${cs.totalUnitsSold} un.) · Receita € ${cs.totalRevenueBrl.toFixed(2)} · Custo apurado dos pedidos € ${cs.totalCostBrl.toFixed(2)} · Lucro bruto € ${cs.grossProfitBrl.toFixed(2)}.`
       );
       for (const it of cs.items.slice(0, 6)) {
-        parts.push(`· ${it.name}: ${it.unitsSold} un. · Receita R$ ${it.revenueBrl.toFixed(2)} · Custo R$ ${it.costBrl.toFixed(2)}${it.marginPct != null ? ` (margem ${it.marginPct}%)` : ''}`);
+        parts.push(`· ${it.name}: ${it.unitsSold} un. · Receita € ${it.revenueBrl.toFixed(2)} · Custo € ${it.costBrl.toFixed(2)}${it.marginPct != null ? ` (margem ${it.marginPct}%)` : ''}`);
       }
     }
   }
@@ -1672,13 +1672,13 @@ function synthesize(question, traces, context, interp, meta) {
     if (cm.highestMargin?.length) {
       parts.push('Produtos com maior margem estimada:');
       for (const p of cm.highestMargin.slice(0, 5)) {
-        parts.push(`· ${p.name}: venda R$ ${p.price.toFixed(2)} · custo R$ ${p.cost.toFixed(2)} · margem ${p.marginPct != null ? `${p.marginPct}%` : '—'} (R$ ${p.marginBrl.toFixed(2)})`);
+        parts.push(`· ${p.name}: venda € ${p.price.toFixed(2)} · custo € ${p.cost.toFixed(2)} · margem ${p.marginPct != null ? `${p.marginPct}%` : '—'} (€ ${p.marginBrl.toFixed(2)})`);
       }
     }
     if (cm.highVolumeLowMargin?.length) {
       parts.push('Alto volume com baixa rentabilidade (<30%):');
       for (const p of cm.highVolumeLowMargin.slice(0, 5)) {
-        parts.push(`· ${p.name}: ${p.unitsSold} un. vendidas · margem ${p.marginPct}% (custo R$ ${p.cost.toFixed(2)} vs venda R$ ${p.price.toFixed(2)})`);
+        parts.push(`· ${p.name}: ${p.unitsSold} un. vendidas · margem ${p.marginPct}% (custo € ${p.cost.toFixed(2)} vs venda € ${p.price.toFixed(2)})`);
       }
     }
   }
@@ -1688,7 +1688,7 @@ function synthesize(question, traces, context, interp, meta) {
       parts.push('Nenhum item ou insumo abaixo do nível de reposição no momento.');
     } else {
       parts.push(
-        `Reposição sugerida: ${cr.totalItemsToRestock} item(ns) · investimento estimado R$ ${cr.totalEstimatedBrl.toFixed(2)}:`
+        `Reposição sugerida: ${cr.totalItemsToRestock} item(ns) · investimento estimado € ${cr.totalEstimatedBrl.toFixed(2)}:`
       );
       for (const s of cr.suggestions.slice(0, 6)) {
         parts.push(
@@ -1717,7 +1717,7 @@ function synthesize(question, traces, context, interp, meta) {
       parts.push('Melhores condições de fornecedores registradas:');
       for (const o of offers.slice(0, 6)) {
         parts.push(
-          `· ${o.product_name} → ${o.supplier_name}: R$ ${Number(o.purchase_price).toFixed(2)}/${o.product_unit} · prazo ${o.lead_time_days}d · mín. ${o.min_order_qty}${o.commercial_terms ? ` · ${o.commercial_terms}` : ''}`
+          `· ${o.product_name} → ${o.supplier_name}: € ${Number(o.purchase_price).toFixed(2)}/${o.product_unit} · prazo ${o.lead_time_days}d · mín. ${o.min_order_qty}${o.commercial_terms ? ` · ${o.commercial_terms}` : ''}`
         );
       }
     }
@@ -1725,15 +1725,15 @@ function synthesize(question, traces, context, interp, meta) {
   if (data.financialSnapshot?.summary) {
     const s = data.financialSnapshot.summary;
     parts.push(
-      `Resumo financeiro (${data.financialSnapshot.windowDays}d): Recebido R$ ${(s.receivedBrl || 0).toFixed(2)} · Faturado R$ ${(s.billedBrl || 0).toFixed(2)} · Despesas (competência) R$ ${(s.competenceExpensesBrl || 0).toFixed(2)} · Resultado gerencial R$ ${(s.operatingResultBrl || 0).toFixed(2)} · Saldo em contas R$ ${(s.accountsBalanceBrl || 0).toFixed(2)}.`,
-      `A receber: R$ ${(s.arOpenBrl || 0).toFixed(2)} (vencido: R$ ${(s.arOverdueBrl || 0).toFixed(2)}) · A pagar: R$ ${(s.apOpenBrl || 0).toFixed(2)} (vencido: R$ ${(s.apOverdueBrl || 0).toFixed(2)}) · IA: ${s.aiCostBrl != null ? `R$ ${s.aiCostBrl.toFixed(4)}` : 'indisponível'} (${s.aiCalls} chamadas).`
+      `Resumo financeiro (${data.financialSnapshot.windowDays}d): Recebido € ${(s.receivedBrl || 0).toFixed(2)} · Faturado € ${(s.billedBrl || 0).toFixed(2)} · Despesas (competência) € ${(s.competenceExpensesBrl || 0).toFixed(2)} · Resultado gerencial € ${(s.operatingResultBrl || 0).toFixed(2)} · Saldo em contas € ${(s.accountsBalanceBrl || 0).toFixed(2)}.`,
+      `A receber: € ${(s.arOpenBrl || 0).toFixed(2)} (vencido: € ${(s.arOverdueBrl || 0).toFixed(2)}) · A pagar: € ${(s.apOpenBrl || 0).toFixed(2)} (vencido: € ${(s.apOverdueBrl || 0).toFixed(2)}) · IA: ${s.aiCostBrl != null ? `€ ${s.aiCostBrl.toFixed(4)}` : 'indisponível'} (${s.aiCalls} chamadas).`
     );
     evidence.calculated.push(`Margem operacional: ${s.operatingMarginPct != null ? `${s.operatingMarginPct}%` : 'indisponível (sem receita líquida)'}`);
   }
   if (data.accountsReceivable || data.accountsPayable) {
     parts.push(
-      `Contas a receber: R$ ${(data.accountsReceivable?.totalOpenBrl || 0).toFixed(2)} (${data.accountsReceivable?.count || 0} títulos, vencidos R$ ${(data.accountsReceivable?.overdueBrl || 0).toFixed(2)}).`,
-      `Contas a pagar: R$ ${(data.accountsPayable?.totalOpenBrl || 0).toFixed(2)} (${data.accountsPayable?.count || 0} títulos, vencidos R$ ${(data.accountsPayable?.overdueBrl || 0).toFixed(2)}).`
+      `Contas a receber: € ${(data.accountsReceivable?.totalOpenBrl || 0).toFixed(2)} (${data.accountsReceivable?.count || 0} títulos, vencidos € ${(data.accountsReceivable?.overdueBrl || 0).toFixed(2)}).`,
+      `Contas a pagar: € ${(data.accountsPayable?.totalOpenBrl || 0).toFixed(2)} (${data.accountsPayable?.count || 0} títulos, vencidos € ${(data.accountsPayable?.overdueBrl || 0).toFixed(2)}).`
     );
   }
   if (data.contracts) {
@@ -1741,16 +1741,16 @@ function synthesize(question, traces, context, interp, meta) {
       `Contratos: ${data.contracts.active} ativos de ${data.contracts.total} · ${data.contracts.expiringSoon?.length || 0} vencendo nos próximos 30 dias · ${data.contracts.expired?.length || 0} vencido(s).`
     );
     for (const c of (data.contracts.expiringSoon || []).slice(0, 5)) {
-      parts.push(`· ${c.title} (${c.counterpartyName}) — vence em ${c.end_date} · R$ ${(c.recurringBrl || c.totalBrl || 0).toFixed(2)}`);
+      parts.push(`· ${c.title} (${c.counterpartyName}) — vence em ${c.end_date} · € ${(c.recurringBrl || c.totalBrl || 0).toFixed(2)}`);
     }
   }
   if (data.aiUsage?.summary) {
     const a = data.aiUsage.summary;
     parts.push(
-      `Consumo de IA: ${a.totalCostBrl != null ? `R$ ${a.totalCostBrl.toFixed(4)}` : 'custo indisponível'} · ${a.totalCalls} chamadas · ${a.totalTokens.toLocaleString('pt-BR')} tokens (entrada ${a.inputTokens.toLocaleString('pt-BR')} / saída ${a.outputTokens.toLocaleString('pt-BR')} / cache ${a.cacheReadTokens.toLocaleString('pt-BR')}).`
+      `Consumo de IA: ${a.totalCostBrl != null ? `€ ${a.totalCostBrl.toFixed(4)}` : 'custo indisponível'} · ${a.totalCalls} chamadas · ${a.totalTokens.toLocaleString('pt-BR')} tokens (entrada ${a.inputTokens.toLocaleString('pt-BR')} / saída ${a.outputTokens.toLocaleString('pt-BR')} / cache ${a.cacheReadTokens.toLocaleString('pt-BR')}).`
     );
     if (data.aiUsage.byModel?.length) {
-      parts.push(`Top modelos: ${data.aiUsage.byModel.slice(0, 4).map((m) => `${m.label}: R$ ${m.costBrl.toFixed(4)} (${m.calls}x)`).join(' · ')}.`);
+      parts.push(`Top modelos: ${data.aiUsage.byModel.slice(0, 4).map((m) => `${m.label}: € ${m.costBrl.toFixed(4)} (${m.calls}x)`).join(' · ')}.`);
     }
   }
   if (data.agentProfitability?.agents?.length) {
@@ -1758,13 +1758,13 @@ function synthesize(question, traces, context, interp, meta) {
     if (topAg.length) {
       parts.push('Rentabilidade por agente (receita associada sem dupla contagem):');
       for (const a of topAg) {
-        parts.push(`· ${a.agentName}: ${a.attendances} atendimentos · ${a.calls} chamadas IA (${a.tokens.toLocaleString('pt-BR')} tokens, R$ ${a.costBrl.toFixed(4)}) · Receita associada R$ ${a.associatedRevenueBrl.toFixed(2)}`);
+        parts.push(`· ${a.agentName}: ${a.attendances} atendimentos · ${a.calls} chamadas IA (${a.tokens.toLocaleString('pt-BR')} tokens, € ${a.costBrl.toFixed(4)}) · Receita associada € ${a.associatedRevenueBrl.toFixed(2)}`);
       }
     }
   }
   if (data.consultCost) {
     parts.push(
-      `Custos da Consulta: ${data.consultCost.investigationsCount} investigações · ${data.consultCost.totalCalls} chamadas · ${data.consultCost.totalTokens.toLocaleString('pt-BR')} tokens · R$ ${(data.consultCost.totalCostBrl || 0).toFixed(4)}.`
+      `Custos da Consulta: ${data.consultCost.investigationsCount} investigações · ${data.consultCost.totalCalls} chamadas · ${data.consultCost.totalTokens.toLocaleString('pt-BR')} tokens · € ${(data.consultCost.totalCostBrl || 0).toFixed(4)}.`
     );
   }
   if (data.aiContext?.parts?.length) {
@@ -1779,13 +1779,13 @@ function synthesize(question, traces, context, interp, meta) {
   if (data.projectProfitability?.projects?.length) {
     parts.push('Rentabilidade por projeto:');
     for (const p of data.projectProfitability.projects.slice(0, 6)) {
-      parts.push(`· ${p.name}: Receita R$ ${(p.revenueBrl || 0).toFixed(2)} · Custo total (direto+IA+rateio) R$ ${(p.totalCostBrl || 0).toFixed(2)} · Resultado R$ ${(p.profitBrl || 0).toFixed(2)} · Margem ${p.marginPct != null ? `${p.marginPct}%` : 'indisponível'}`);
+      parts.push(`· ${p.name}: Receita € ${(p.revenueBrl || 0).toFixed(2)} · Custo total (direto+IA+rateio) € ${(p.totalCostBrl || 0).toFixed(2)} · Resultado € ${(p.profitBrl || 0).toFixed(2)} · Margem ${p.marginPct != null ? `${p.marginPct}%` : 'indisponível'}`);
     }
   }
   if (data.campaignProfitability?.campaigns?.length) {
     parts.push('Rentabilidade por campanha (ROAS × Margem com IA):');
     for (const c of data.campaignProfitability.campaigns.slice(0, 6)) {
-      parts.push(`· ${c.name}: Mídia R$ ${c.mediaSpendBrl.toFixed(2)} + IA R$ ${c.aiCostBrl.toFixed(4)} · Receita R$ ${c.attributedRevenueBrl.toFixed(2)} · ROAS ${c.roas != null ? `${c.roas}x` : '—'} · Margem R$ ${c.contributionMarginBrl.toFixed(2)}`);
+      parts.push(`· ${c.name}: Mídia € ${c.mediaSpendBrl.toFixed(2)} + IA € ${c.aiCostBrl.toFixed(4)} · Receita € ${c.attributedRevenueBrl.toFixed(2)} · ROAS ${c.roas != null ? `${c.roas}x` : '—'} · Margem € ${c.contributionMarginBrl.toFixed(2)}`);
     }
   }
   if (data.costOptimization?.recommendations?.length) {
@@ -1795,12 +1795,12 @@ function synthesize(question, traces, context, interp, meta) {
   if (data.financialForecast) {
     const f = data.financialForecast;
     parts.push(
-      `Previsão conservadora (${f.horizonDays}d até ${f.until}): Saldo atual R$ ${(f.currentBalanceBrl || 0).toFixed(2)} + A receber R$ ${(f.scheduledReceivablesBrl || 0).toFixed(2)} − A pagar R$ ${(f.scheduledPayablesBrl || 0).toFixed(2)} − IA projetada R$ ${(f.projectedAiCostBrl || 0).toFixed(2)} = Saldo projetado R$ ${(f.projectedEndBalanceBrl || 0).toFixed(2)}.`
+      `Previsão conservadora (${f.horizonDays}d até ${f.until}): Saldo atual € ${(f.currentBalanceBrl || 0).toFixed(2)} + A receber € ${(f.scheduledReceivablesBrl || 0).toFixed(2)} − A pagar € ${(f.scheduledPayablesBrl || 0).toFixed(2)} − IA projetada € ${(f.projectedAiCostBrl || 0).toFixed(2)} = Saldo projetado € ${(f.projectedEndBalanceBrl || 0).toFixed(2)}.`
     );
   }
   if (data.budgetStatus?.budgets?.length) {
     parts.push(
-      `Orçamentos ativos: ${data.budgetStatus.budgets.map((b) => `${b.scope_label}: R$ ${b.spentBrl.toFixed(2)} / R$ ${b.limitBrl.toFixed(2)} (${b.pct ?? 0}%)`).join(' · ')}.`
+      `Orçamentos ativos: ${data.budgetStatus.budgets.map((b) => `${b.scope_label}: € ${b.spentBrl.toFixed(2)} / € ${b.limitBrl.toFixed(2)} (${b.pct ?? 0}%)`).join(' · ')}.`
     );
   }
 

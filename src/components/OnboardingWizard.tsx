@@ -10,7 +10,7 @@ const STEPS: { id: StepId; label: string; sub: string; icon: React.ReactNode }[]
   { id: 'perfil', label: 'Conta & empresa', sub: 'Admin e perfil da empresa', icon: <User size={15} /> },
   { id: 'whatsapp', label: 'WhatsApp', sub: 'Oficial (Meta) ou QR', icon: <MessageSquare size={15} /> },
   { id: 'ia', label: 'IA (BYOK)', sub: 'Provedor e modelo', icon: <Sparkles size={15} /> },
-  { id: 'checkout', label: 'Checkout / Pix', sub: 'Recebimento direto', icon: <CreditCard size={15} /> },
+  { id: 'checkout', label: 'Checkout', sub: 'Recebimento direto', icon: <CreditCard size={15} /> },
   { id: 'pronto', label: 'Pronto', sub: 'Checklist e próximos passos', icon: <Rocket size={15} /> },
 ];
 
@@ -416,7 +416,7 @@ export function OnboardingWizard({ data, initialStep = 'perfil', onClose, onFini
                   { key: 'whatsapp' as const, label: 'WhatsApp', ok: waReady, missing: 'sem WhatsApp, propostas ficam em rascunho até conectar', jump: 'whatsapp' as StepId },
                   { key: 'ia' as const, label: 'IA (BYOK)', ok: iaReady, missing: 'sem chave BYOK, respostas e propostas usam motor local', jump: 'ia' as StepId },
                   { key: 'voz' as const, label: 'Voz PT-BR', ok: true, missing: '', jump: 'pronto' as StepId },
-                  { key: 'checkout' as const, label: 'Checkout / Pix', ok: pixReady, missing: 'sem Pix/Checkout, cobranças ficam desativadas', jump: 'checkout' as StepId },
+                  { key: 'checkout' as const, label: 'Checkout', ok: pixReady, missing: 'sem checkout configurado, cobranças ficam desativadas', jump: 'checkout' as StepId },
                 ].map((item) => (
                   <li key={item.key}>
                     <span className="onb-check-left">

@@ -9,8 +9,8 @@ export type AbaSala = 'mapa' | 'planta';
 
 const brl = (v: number) =>
   v >= 100000
-    ? `R$ ${(v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} mil`
-    : `R$ ${Math.round(v).toLocaleString('pt-BR')}`;
+    ? `€ ${(v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} mil`
+    : `€ ${Math.round(v).toLocaleString('pt-BR')}`;
 
 const semMovimento = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 

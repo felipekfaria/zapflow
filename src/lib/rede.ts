@@ -202,7 +202,7 @@ export type Permissoes = {
   alcance?: Record<string, Alcance>;
   /** Nível na hierarquia (1 é o topo). Só mexe em quem está abaixo. */
   nivel?: number;
-  /** Vê valores em R$? */
+  /** Vê valores em €? */
   verValores?: boolean;
 };
 export type CatalogoPermissoes = {
@@ -274,7 +274,7 @@ export function temEspecialNoCargo(e: EstadoEu, id: string): boolean {
   return (e.permissoes.especiais || []).includes(id);
 }
 
-/** Vê valores em R$? (dono sempre; enquanto não carregou, não esconde: o servidor já zera.) */
+/** Vê valores em €? (dono sempre; enquanto não carregou, não esconde: o servidor já zera.) */
 export function veValores(e: EstadoEu): boolean {
   if (!e.carregado || e.dono) return true;
   return e.permissoes.verValores !== false;

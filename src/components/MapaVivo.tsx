@@ -27,7 +27,7 @@ export type PontoMapa = {
   status: StatusPonto;
   titulo: string;
   linhas: string[];
-  /** R$ (venda, se fechou; valor da negociação, se não). */
+  /** € (venda, se fechou; valor da negociação, se não). */
   valor?: number;
   /** Unidade dona do cliente (a seta vai até ela). */
   unidadeId?: string;
@@ -94,7 +94,7 @@ type DadosMapa = {
 type OpcoesMapa = { calor: boolean; raios: boolean; tema: TemaMapa; selId: string | null; destId: string | null };
 
 const semMovimento = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 
 /** Polígono de um círculo no chão (km). */
 function circulo(lng: number, lat: number, raioKm: number, lados = 64, giro = 0): GeoJSON.Polygon {

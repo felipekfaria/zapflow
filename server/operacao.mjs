@@ -154,7 +154,7 @@ function duracao(ms) {
   return `${Math.floor(h / 24)} dia${h >= 48 ? 's' : ''}`;
 }
 
-/** R$ só para quem tem funil ou financeiro E o cargo não esconde valores (Cargos 2.0). */
+/** € só para quem tem funil ou financeiro E o cargo não esconde valores (Cargos 2.0). */
 function mostraValores(user, perm, modulos = ['funil', 'financeiro']) {
   if (ehDono(user)) return true;
   if (perm?.verValores === false) return false;

@@ -33,7 +33,7 @@ export function podeVerComo(real, alvo) {
     const dela = permissoesNaUnidade(alvo.id, u);
     if (!abaixoNaHierarquia(dela, minhas)) return 'Você só vê como quem está abaixo de você na hierarquia.';
     // "Ver como" não dá poder: a pessoa vista não pode enxergar o que o seu cargo não enxerga
-    // (financeiro, alcance maior, valores em R$). Os cards do painel não contam.
+    // (financeiro, alcance maior, valores em €). Os cards do painel não contam.
     if (!contida({ ...dela, cards: [] }, minhas)) return 'Essa pessoa vê coisas que o seu cargo não vê nesta unidade.';
   }
   return null;

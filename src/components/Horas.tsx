@@ -269,7 +269,7 @@ function JornadaForm({ pessoaId, s, onSalvo }: { pessoaId: string; s: Semana; on
           </label>
         ))}
         <label>
-          <span>R$/hora</span>
+          <span>€/hora</span>
           <input className="input" inputMode="decimal" value={custo} onChange={(e) => setCusto(e.target.value)} placeholder="—" aria-label="Custo da hora" />
         </label>
       </div>

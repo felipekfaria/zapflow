@@ -70,7 +70,7 @@ export const MOTIVOS_PERDA = ['Preço', 'Foi para o concorrente', 'Não precisa 
 
 const erro = (status, msg) => Object.assign(new Error(msg), { statusCode: status });
 const dataBr = (iso) => (iso ? String(iso).slice(0, 10).split('-').reverse().join('/') : '');
-const reais = (c) => (Number(c || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const reais = (c) => (Number(c || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' });
 const primeiro = (n) => String(n || '').split(/\s+/)[0] || '';
 const diasEntre = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86400000);
 const parse = (t, p) => {

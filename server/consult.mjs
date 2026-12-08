@@ -101,7 +101,7 @@ const KNOWN_BRANDS = {
   korely: {
     name: 'Korely',
     blurb:
-      'Produto do Matheus: kit de sistemas (Barbearia, Pet shop e Estética) — pagamento único R$ 97.',
+      'Produto do Matheus: kit de sistemas (Barbearia, Pet shop e Estética) — pagamento único € 97.',
     site: 'deidegraca.com.br',
     tags: ['SaaS', 'nicho local', 'pagamento único'],
   },
@@ -373,7 +373,7 @@ async function runWhoIs(subjectRaw) {
           products
             .map(
               (p) =>
-                `· **${p.name}** — ${p.category || '—'} · R$ ${Number(p.price || 0).toFixed(0)}${
+                `· **${p.name}** — ${p.category || '—'} · € ${Number(p.price || 0).toFixed(0)}${
                   p.pitch ? ` — ${clip(p.pitch, 70)}` : ''
                 }`
             )
@@ -699,9 +699,9 @@ const ROUTES = [
     format: (r) => {
       const j = r.json || {};
       return lines(
-        j.bitcoin ? `**Bitcoin**: R$ ${j.bitcoin.brl} · US$ ${j.bitcoin.usd}` : null,
-        j.ethereum ? `**Ethereum**: R$ ${j.ethereum.brl} · US$ ${j.ethereum.usd}` : null,
-        j.solana ? `**Solana**: R$ ${j.solana.brl} · US$ ${j.solana.usd}` : null
+        j.bitcoin ? `**Bitcoin**: € ${j.bitcoin.brl} · US$ ${j.bitcoin.usd}` : null,
+        j.ethereum ? `**Ethereum**: € ${j.ethereum.brl} · US$ ${j.ethereum.usd}` : null,
+        j.solana ? `**Solana**: € ${j.solana.brl} · US$ ${j.solana.usd}` : null
       );
     },
     title: 'Cripto (CoinGecko)',
@@ -731,7 +731,7 @@ const ROUTES = [
       return ['USDBRL', 'EURBRL', 'BTCBRL']
         .map((k) => j[k])
         .filter(Boolean)
-        .map((x) => `**${x.name}**: R$ ${x.bid} (var ${x.pctChange}%)`)
+        .map((x) => `**${x.name}**: € ${x.bid} (var ${x.pctChange}%)`)
         .join('\n');
     },
     title: 'Câmbio ao vivo',
@@ -1210,8 +1210,8 @@ const ROUTES = [
       return meta
         ? lines(
             `**${meta.symbol}** · ${meta.exchangeName || 'B3'}`,
-            `Preço: R$ ${meta.regularMarketPrice}`,
-            meta.previousClose != null ? `Fech. ant.: R$ ${meta.previousClose}` : null,
+            `Preço: € ${meta.regularMarketPrice}`,
+            meta.previousClose != null ? `Fech. ant.: € ${meta.previousClose}` : null,
             meta.currency ? `Moeda: ${meta.currency}` : null
           )
         : summarizeJson(r.json);
@@ -1328,7 +1328,7 @@ const ROUTES = [
     input: () => '',
     format: (r) => {
       const x = r.json?.GBPBRL;
-      return x ? `**${x.name}**: R$ ${x.bid} (var ${x.pctChange}%)` : summarizeJson(r.json);
+      return x ? `**${x.name}**: € ${x.bid} (var ${x.pctChange}%)` : summarizeJson(r.json);
     },
     title: 'Libra / Real',
   },

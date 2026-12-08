@@ -60,7 +60,7 @@ export function initAiMeteringSchema() {
     CREATE TABLE IF NOT EXISTS ai_fx_rates (
       id TEXT PRIMARY KEY,
       from_currency TEXT NOT NULL,
-      to_currency TEXT NOT NULL DEFAULT 'BRL',
+      to_currency TEXT NOT NULL DEFAULT 'EUR',
       rate REAL NOT NULL,
       source TEXT NOT NULL DEFAULT 'manual',
       effective_at TEXT NOT NULL
@@ -167,8 +167,8 @@ function seedDefaultAiPricesAndFx() {
       ['grok', 'grok-2', 'v2026.1', 'USD', 2.00, 10.00, null, null, null, null, 'token', 0, 'Tabela pública xAI'],
       ['grok', 'grok-3-mini', 'v2026.1', 'USD', 0.30, 0.50, null, null, null, null, 'token', 0, 'Tabela pública xAI'],
       // Local / Ollama — tratamento próprio: não tem cobrança por token, mas custo de infraestrutura pode ser configurado (0 = não configurado -> unavailable/local_infra)
-      ['ollama', '*', 'v2026.1', 'BRL', 0, 0, 0, 0, 0, 0, 'local_infra', 0, 'Modelo local (Ollama): sem cobrança por token; configure custo de infraestrutura por chamada se aplicável.'],
-      ['local', '*', 'v2026.1', 'BRL', 0, 0, 0, 0, 0, 0, 'local_infra', 0, 'Execução local: sem cobrança por token; considerar infraestrutura física/energia.'],
+      ['ollama', '*', 'v2026.1', 'EUR', 0, 0, 0, 0, 0, 0, 'local_infra', 0, 'Modelo local (Ollama): sem cobrança por token; configure custo de infraestrutura por chamada se aplicável.'],
+      ['local', '*', 'v2026.1', 'EUR', 0, 0, 0, 0, 0, 0, 'local_infra', 0, 'Execução local: sem cobrança por token; considerar infraestrutura física/energia.'],
     ];
     const ins = db.prepare(
       `INSERT INTO ai_price_table
@@ -185,7 +185,7 @@ function seedDefaultAiPricesAndFx() {
     db.prepare('INSERT INTO ai_fx_rates (id, from_currency, to_currency, rate, source, effective_at) VALUES (?, ?, ?, ?, ?, ?)').run(
       uid('fx'),
       'USD',
-      'BRL',
+      'EUR',
       5.80,
       'default_reference',
       now
@@ -193,7 +193,7 @@ function seedDefaultAiPricesAndFx() {
     db.prepare('INSERT INTO ai_fx_rates (id, from_currency, to_currency, rate, source, effective_at) VALUES (?, ?, ?, ?, ?, ?)').run(
       uid('fx'),
       'EUR',
-      'BRL',
+      'EUR',
       6.25,
       'default_reference',
       now
@@ -202,16 +202,16 @@ function seedDefaultAiPricesAndFx() {
 }
 
 export function getFxRate(currency = 'USD', at = null) {
-  const cur = String(currency || 'BRL').toUpperCase();
-  if (cur === 'BRL') return { rate: 1, source: 'native', effectiveAt: null };
+  const cur = String(currency || 'EUR').toUpperCase();
+  if (cur === 'EUR') return { rate: 1, source: 'native', effectiveAt: null };
   const row = at
     ? db
         .prepare('SELECT * FROM ai_fx_rates WHERE from_currency = ? AND to_currency = ? AND effective_at <= ? ORDER BY effective_at DESC LIMIT 1')
-        .get(cur, 'BRL', at)
+        .get(cur, 'EUR', at)
     : null;
   const fallback =
     row ||
-    db.prepare('SELECT * FROM ai_fx_rates WHERE from_currency = ? AND to_currency = ? ORDER BY effective_at DESC LIMIT 1').get(cur, 'BRL');
+    db.prepare('SELECT * FROM ai_fx_rates WHERE from_currency = ? AND to_currency = ? ORDER BY effective_at DESC LIMIT 1').get(cur, 'EUR');
   if (!fallback) return null;
   return { rate: Number(fallback.rate), source: fallback.source, effectiveAt: fallback.effective_at };
 }
@@ -225,12 +225,12 @@ export function setFxRate({ fromCurrency = 'USD', rate, source = 'manual' }) {
   db.prepare('INSERT INTO ai_fx_rates (id, from_currency, to_currency, rate, source, effective_at) VALUES (?, ?, ?, ?, ?, ?)').run(
     id,
     cur,
-    'BRL',
+    'EUR',
     r,
     String(source || 'manual'),
     now
   );
-  return { id, fromCurrency: cur, toCurrency: 'BRL', rate: r, source, effectiveAt: now };
+  return { id, fromCurrency: cur, toCurrency: 'EUR', rate: r, source, effectiveAt: now };
 }
 
 export function estimateTokens(text) {
@@ -388,7 +388,7 @@ export function calculateAiCost({
       return {
         costStatus: 'estimated',
         billingMode: 'local_infra',
-        currency: 'BRL',
+        currency: 'EUR',
         estimatedCostOrig: infraBrl,
         confirmedCostOrig: null,
         fxRate: 1,
@@ -400,7 +400,7 @@ export function calculateAiCost({
     return {
       costStatus: 'unavailable',
       billingMode: 'local_infra',
-      currency: 'BRL',
+      currency: 'EUR',
       estimatedCostOrig: null,
       confirmedCostOrig: null,
       fxRate: 1,
@@ -414,10 +414,10 @@ export function calculateAiCost({
     return {
       costStatus: 'unavailable',
       billingMode: 'subscription',
-      currency: price.currency || 'BRL',
+      currency: price.currency || 'EUR',
       estimatedCostOrig: null,
       confirmedCostOrig: null,
-      fxRate: getFxRate(price.currency || 'BRL', at)?.rate ?? 1,
+      fxRate: getFxRate(price.currency || 'EUR', at)?.rate ?? 1,
       estimatedCostBrlMicro: null,
       confirmedCostBrlMicro: null,
       priceVersion: price.version,
@@ -602,7 +602,7 @@ export function getBudgetStatuses() {
         alerts.push({
           level: 'warning',
           threshold: 'forecast',
-          message: `Ritmo atual projeta R$ ${projectedBrl.toFixed(2)} até o fim do mês (acima do teto de R$ ${limitBrl.toFixed(2)}).`,
+          message: `Ritmo atual projeta € ${projectedBrl.toFixed(2)} até o fim do mês (acima do teto de € ${limitBrl.toFixed(2)}).`,
         });
       }
     }
@@ -839,7 +839,7 @@ export function detectAiWaste({ days = 30 } = {}) {
       type: 'large_context',
       severity: 'high',
       title: `${huge.length} chamada(s) com contexto acima de 8.000 tokens`,
-      evidence: `Pico de ${Math.max(...huge.map((r) => Number(r.input_tokens || 0))).toLocaleString('pt-BR')} tokens de entrada · custo associado R$ ${(microToBrl(costMicro) || 0).toFixed(2)}.`,
+      evidence: `Pico de ${Math.max(...huge.map((r) => Number(r.input_tokens || 0))).toLocaleString('pt-BR')} tokens de entrada · custo associado € ${(microToBrl(costMicro) || 0).toFixed(2)}.`,
       recommendation: 'Resumir histórico de conversa e limitar resultados brutos de ferramentas antes de enviar ao modelo.',
       affectedIds: huge.slice(0, 10).map((r) => r.id),
     });
@@ -874,13 +874,13 @@ export function detectAiWaste({ days = 30 } = {}) {
       type: 'expensive_model_simple_task',
       severity: 'medium',
       title: `Modelo de alto custo usado em ${overkill.length} tarefa(s) curta(s)/classificação`,
-      evidence: `Modelos: ${[...new Set(overkill.map((r) => r.used_model))].join(', ')} · custo acumulado R$ ${(microToBrl(costMicro) || 0).toFixed(2)}.`,
+      evidence: `Modelos: ${[...new Set(overkill.map((r) => r.used_model))].join(', ')} · custo acumulado € ${(microToBrl(costMicro) || 0).toFixed(2)}.`,
       recommendation: 'Avaliar com o gestor a troca para um modelo econômico (ex.: gpt-4o-mini, gemini-2.0-flash ou haiku) nessas rotinas — sem alterar automaticamente.',
       affectedIds: overkill.slice(0, 10).map((r) => r.id),
     });
   }
 
-  // 4. Investigações muito caras (Consulta com >= 4 rodadas ou custo > R$ 0,50)
+  // 4. Investigações muito caras (Consulta com >= 4 rodadas ou custo > € 0,50)
   const invGroups = new Map();
   for (const r of rows) {
     if (!r.investigation_id) continue;
@@ -897,7 +897,7 @@ export function detectAiWaste({ days = 30 } = {}) {
       type: 'expensive_investigation',
       severity: 'medium',
       title: `${costlyInvs.length} investigação(ões) da Consulta com alto consumo`,
-      evidence: `Maior investigação: ${costlyInvs[0].calls} chamadas · ${costlyInvs[0].tokens.toLocaleString('pt-BR')} tokens · R$ ${(microToBrl(costlyInvs[0].costMicro) || 0).toFixed(2)}.`,
+      evidence: `Maior investigação: ${costlyInvs[0].calls} chamadas · ${costlyInvs[0].tokens.toLocaleString('pt-BR')} tokens · € ${(microToBrl(costlyInvs[0].costMicro) || 0).toFixed(2)}.`,
       recommendation: 'Priorizar consultas determinísticas do CRM/Financeiro antes de acionar síntese multi-rodada.',
       affectedIds: costlyInvs.map((g) => g.id),
     });
@@ -935,7 +935,7 @@ export function detectAiWaste({ days = 30 } = {}) {
       type: 'consumption_spike',
       severity: 'high',
       title: `Consumo de IA subiu ${pct}% nos últimos 7 dias`,
-      evidence: `Últimos 7d: R$ ${(microToBrl(cur7) || 0).toFixed(2)} vs 7d anteriores: R$ ${(microToBrl(prev7) || 0).toFixed(2)}.`,
+      evidence: `Últimos 7d: € ${(microToBrl(cur7) || 0).toFixed(2)} vs 7d anteriores: € ${(microToBrl(prev7) || 0).toFixed(2)}.`,
       recommendation: 'Investigar qual agente, módulo ou rotina gerou o pico na aba Consumo de IA.',
       affectedIds: [],
     });

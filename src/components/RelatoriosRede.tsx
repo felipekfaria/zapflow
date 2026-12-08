@@ -17,7 +17,7 @@ type Metrica = 'receita' | 'resultado' | 'vendasValor' | 'vendas' | 'novos' | 'c
 const METRICAS: { id: Metrica; rotulo: string; dinheiro: boolean }[] = [
   { id: 'receita', rotulo: 'Receita', dinheiro: true },
   { id: 'resultado', rotulo: 'Resultado', dinheiro: true },
-  { id: 'vendasValor', rotulo: 'Vendas (R$)', dinheiro: true },
+  { id: 'vendasValor', rotulo: 'Vendas (€)', dinheiro: true },
   { id: 'vendas', rotulo: 'Vendas', dinheiro: false },
   { id: 'novos', rotulo: 'Clientes novos', dinheiro: false },
   { id: 'conversas', rotulo: 'Conversas', dinheiro: false },

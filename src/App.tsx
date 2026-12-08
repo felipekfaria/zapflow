@@ -14,7 +14,6 @@ import {
   ChevronRight,
   Clock,
   Copy,
-  CreditCard,
   Dumbbell,
   FileText,
   Flame,
@@ -483,7 +482,6 @@ export default function App() {
     { id: 'order', label: 'Novo pedido' },
     { id: 'contact', label: 'Novo contato' },
     { id: 'meeting', label: 'Nova reunião' },
-    { id: 'pix', label: 'Pix & Caixa' },
     { id: 'api', label: 'Conectar API' },
   ];
   const [quickActionIds, setQuickActionIds] = useState<string[]>(() => {
@@ -533,7 +531,7 @@ export default function App() {
       let selic = '—';
       try {
         const u = JSON.parse(rUsd?.preview || '{}');
-        if (u?.USDBRL?.bid) usd = `R$ ${Number(u.USDBRL.bid).toFixed(2)}`;
+        if (u?.USDBRL?.bid) usd = `€ ${Number(u.USDBRL.bid).toFixed(2)}`;
       } catch {}
       try {
         const t = JSON.parse(rSelic?.preview || '[]');
@@ -2546,9 +2544,6 @@ export default function App() {
                         })()}
                       </div>
                       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-                        <button className="btn" type="button" style={{ minHeight: 34, padding: '4px 11px', fontSize: 12.5 }} onClick={() => setShowPixBar((v) => !v)}>
-                          <CreditCard size={14} /> Pix
-                        </button>
                         <button className="btn" type="button" style={{ minHeight: 34, padding: '4px 11px', fontSize: 12.5 }} onClick={() => handleFollowup(selectedContact.id)} disabled={draftingFollowup} title="Monta uma mensagem de follow-up no campo abaixo para você revisar antes de enviar">
                           <Sparkles size={14} /> {draftingFollowup ? 'Escrevendo…' : 'Follow-up'}
                         </button>
@@ -2571,7 +2566,7 @@ export default function App() {
                     {showPixBar && (
                       <div className="pix-drawer">
                         <div style={{ flex: '1 1 130px' }}>
-                          <label className="rotulo">Valor (R$)</label>
+                          <label className="rotulo">Valor (€)</label>
                           <input
                             className="input mono"
                             type="number"
@@ -2663,7 +2658,7 @@ export default function App() {
                                   />
                                 ) : m.meta?.pix ? (
                                   <div>
-                                    <strong>Cobrança Pix · R$ {Number(m.meta.pix.amount || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>
+                                    <strong>Cobrança Pix · € {Number(m.meta.pix.amount || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>
                                     <div style={{ fontSize: 12.5, color: 'var(--tinta-2)' }}>{m.meta.pix.description}</div>
                                     <div className="pix-card">
                                       <img src={m.meta.pix.qrDataUrl} alt="QR Code Pix" width={96} height={96} style={{ display: 'block', borderRadius: 8 }} />
@@ -2877,9 +2872,6 @@ export default function App() {
                     </div>
 
                     <div className="ficha-acoes-row">
-                      <button className="btn" type="button" style={{ padding: 0, minHeight: 36 }} title="Cobrar Pix" onClick={() => setShowPixBar((v) => !v)}>
-                        <QrCode size={15} />
-                      </button>
                       <button className="btn" type="button" style={{ padding: 0, minHeight: 36 }} title="Agendar Meet" onClick={() => { setTab('meetings'); setMeetContactId(selectedContact.id); setShowNewMeetForm(true); }}>
                         <Video size={15} />
                       </button>
@@ -2903,7 +2895,7 @@ export default function App() {
                           <span className="ficha-stat-ico" style={{ background: 'var(--pastel-azul-soft)', color: 'var(--pastel-azul-ink)' }}><Wallet size={13} /></span>
                           Negócio
                         </span>
-                        <strong className="mono">R$ {(selectedContact.deal_value || 0).toLocaleString('pt-BR')}</strong>
+                        <strong className="mono">€ {(selectedContact.deal_value || 0).toLocaleString('pt-BR')}</strong>
                       </div>
                       <div className="ficha-stat-row">
                         <span className="ficha-stat-left">
@@ -2981,7 +2973,7 @@ export default function App() {
                                 <div className="oferta-card-pastel">
                                   <strong style={{ fontSize: 13.5 }}>{prod.name}</strong>
                                   <span className="mono" style={{ color: 'var(--pastel-lilas-ink)', fontWeight: 700, fontSize: 12.5 }}>
-                                    R$ {prod.price.toLocaleString('pt-BR')}
+                                    € {prod.price.toLocaleString('pt-BR')}
                                   </span>
                                   <p style={{ fontSize: 12.5, color: 'var(--tinta-2)' }}>{prod.description}</p>
                                   <button className="btn btn-acao" type="button" onClick={() => handleGenerateProposal(selectedContact.id, prod.id)}>

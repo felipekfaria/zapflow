@@ -238,7 +238,7 @@ export function registerTrackingV3Routes(app, { getTrackingConfig } = {}) {
       String(b.status || 'active'),
       Number(b.budget || 0),
       Number(b.spend || 0),
-      String(b.currency || 'BRL'),
+      String(b.currency || 'EUR'),
       String(b.start_date || now.slice(0, 10)),
       String(b.end_date || ''),
       utmSource,
@@ -326,7 +326,7 @@ export function registerTrackingV3Routes(app, { getTrackingConfig } = {}) {
     const reconciliations = db.prepare("SELECT * FROM reconciliation_queue WHERE status = 'open' ORDER BY created_at DESC LIMIT 30").all();
     const conversionQueue = db.prepare('SELECT * FROM conversion_queue ORDER BY created_at DESC LIMIT 40').all();
 
-    const comparable = paidCampaigns.filter(c=>c.currency==='BRL');
+    const comparable = paidCampaigns.filter(c=>c.currency==='EUR');
     const totalSpend = comparable.reduce((s, c) => s + c.financial.spend, 0);
     const totalPaidLeads = new Set(paidCampaigns.flatMap(c=>c.contactIds)).size;
     const comparableLeads = new Set(comparable.flatMap(c=>c.contactIds)).size;
@@ -540,7 +540,7 @@ export function registerTrackingV3Routes(app, { getTrackingConfig } = {}) {
     if (eventName === 'payment_confirmed' && !order.paid_at)
       return res.status(400).json({error:'O pedido ainda não possui confirmação de pagamento com data.'});
     const out = enqueueCommercialConversion({provider:'google_ads',accountId:account?.id || null,eventName,contactId:order.contact_id,
-      orderId:order.id,value:Math.max(0,order.total_amount-order.refunded_amount),currency:'BRL',
+      orderId:order.id,value:Math.max(0,order.total_amount-order.refunded_amount),currency: 'EUR',
       eventTime:eventName === 'payment_confirmed' ? order.paid_at : order.created_at,consentGranted:b.consentGranted===true});
     res.status(out.ok ? 200 : 400).json(out);
   });

@@ -293,14 +293,14 @@ const cacheAnthropic = calculateAiCost({ provider: 'anthropic', model: 'claude-3
 assert.equal(Number(cacheAnthropic.estimatedCostOrig.toFixed(4)), 3.3, 'Cache Anthropic somado separadamente');
 console.log('  ✓ 14. Tokens de cache sem dupla contagem (OpenAI vs Anthropic)');
 
-// 15. Custos em moedas diferentes (USD e EUR com câmbio registrado)
-setFxRate({ fromCurrency: 'EUR', rate: 6.5, source: 'test_fx' });
-upsertAiPrice({ provider: 'mistral', model_pattern: 'mistral-large', currency: 'EUR', input_per_1m: 2.0, output_per_1m: 6.0 });
+// 15. Custos em moedas diferentes (USD e a moeda nativa EUR com câmbio registrado)
+setFxRate({ fromCurrency: 'USD', rate: 6.5, source: 'test_fx' });
+upsertAiPrice({ provider: 'mistral', model_pattern: 'mistral-large', currency: 'USD', input_per_1m: 2.0, output_per_1m: 6.0 });
 const eurCost = calculateAiCost({ provider: 'mistral', model: 'mistral-large', inputTokens: 1_000_000, outputTokens: 0 });
-assert.equal(eurCost.currency, 'EUR');
+assert.equal(eurCost.currency, 'USD');
 assert.equal(eurCost.fxRate, 6.5);
 assert.equal(Number((eurCost.estimatedCostBrlMicro / 1_000_000).toFixed(2)), 13.0);
-console.log('  ✓ 15. Custos em moedas distintas (USD/EUR) com taxa de câmbio registrada');
+console.log('  ✓ 15. Custos em moedas distintas (USD/moeda nativa) com taxa de câmbio registrada');
 
 // 16. Orçamento excedido (alerta vs bloqueio explícito)
 const bud = saveBudget({

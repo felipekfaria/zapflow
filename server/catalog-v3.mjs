@@ -1622,13 +1622,13 @@ export async function sendPurchaseOrderToSupplier(poId) {
     throw Object.assign(new Error(`Pedido de compra #${po.id} já está ${po.status}.`), { statusCode: 409 });
   }
   const lines = po.items.map(
-    (it) => `- ${it.product_name}: ${it.quantity} ${it.unit}${it.unit_cost > 0 ? ` (ref. R$ ${it.unit_cost.toFixed(2)})` : ''}`
+    (it) => `- ${it.product_name}: ${it.quantity} ${it.unit}${it.unit_cost > 0 ? ` (ref. € ${it.unit_cost.toFixed(2)})` : ''}`
   );
   const msg = [
     `Olá ${po.supplier_name}! Pedido de reposição #${po.id}:`,
     '',
     ...lines,
-    po.total_amount > 0 ? `\nValor estimado: R$ ${po.total_amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '',
+    po.total_amount > 0 ? `\nValor estimado: € ${po.total_amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '',
     po.notes ? `Obs.: ${po.notes}` : '',
     '\nPode confirmar disponibilidade e previsão de entrega?',
   ]
@@ -1788,14 +1788,14 @@ export function buildDailyOperationsReport(dateIso = null) {
 
   const lines = [
     `RELATÓRIO OPERACIONAL DO CATÁLOGO (${day})`,
-    `• Vendido hoje: R$ ${totalRevenue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} (${soldRows.reduce((s, r) => s + Number(r.orders_count || 0), 0)} pedido(s))`,
-    `• Custo dos pedidos: R$ ${totalOrdersCost.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
-    `• Itens críticos p/ reposição: ${restock.totalItemsToRestock} (estimativa R$ ${restock.totalEstimatedBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })})`,
+    `• Vendido hoje: € ${totalRevenue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} (${soldRows.reduce((s, r) => s + Number(r.orders_count || 0), 0)} pedido(s))`,
+    `• Custo dos pedidos: € ${totalOrdersCost.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+    `• Itens críticos p/ reposição: ${restock.totalItemsToRestock} (estimativa € ${restock.totalEstimatedBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })})`,
   ];
   if (soldRows.length > 0) {
     lines.push('', 'Mais vendidos:');
     for (const r of soldRows.slice(0, 6)) {
-      lines.push(`- ${r.item_name}: ${r.qty} un. (R$ ${Number(r.revenue).toFixed(2)})`);
+      lines.push(`- ${r.item_name}: ${r.qty} un. (€ ${Number(r.revenue).toFixed(2)})`);
     }
   }
   if (consumedRows.length > 0) {
@@ -1841,7 +1841,7 @@ export async function runOperationalRoutine({ sendReport = false, executeAutoRes
         blockedPOs.push({
           supplierName: group.supplierName,
           estimatedTotalBrl: group.estimatedTotalBrl,
-          reason: `Valor (R$ ${group.estimatedTotalBrl.toFixed(2)}) excede o limite automático configurado (R$ ${settings.autoRestockMaxValueBrl.toFixed(2)}).`,
+          reason: `Valor (€ ${group.estimatedTotalBrl.toFixed(2)}) excede o limite automático configurado (€ ${settings.autoRestockMaxValueBrl.toFixed(2)}).`,
         });
         continue;
       }
@@ -1871,7 +1871,7 @@ export async function runOperationalRoutine({ sendReport = false, executeAutoRes
   }
 
   const runId = uid('crun');
-  const summary = `Vendido: R$ ${report.totalRevenueBrl.toFixed(2)} · Críticos: ${report.criticalRestockCount} · OCs criadas: ${generatedPOs.length} · Bloqueadas: ${blockedPOs.length}`;
+  const summary = `Vendido: € ${report.totalRevenueBrl.toFixed(2)} · Críticos: ${report.criticalRestockCount} · OCs criadas: ${generatedPOs.length} · Bloqueadas: ${blockedPOs.length}`;
   db.prepare(
     'INSERT INTO catalog_automation_runs (id, kind, status, summary, payload_json, created_at) VALUES (?, ?, ?, ?, ?, ?)'
   ).run(

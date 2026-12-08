@@ -70,7 +70,7 @@ export function blocosDaPessoa(user, unidadeId) {
   const perm = permissoesNaUnidade(user.id, unidadeId);
   const lista = Array.isArray(perm.mesa) && perm.mesa.join() === MESA_ANTIGA_RECEPCAO ? MESA_RECEPCAO : perm.mesa;
   const escolhidos = Array.isArray(lista) && lista.length ? lista.filter((id) => IDS.has(id)) : blocosPadrao(perm, dono);
-  // Blocos que são só dinheiro da unidade somem para quem o cargo esconde os valores em R$
+  // Blocos que são só dinheiro da unidade somem para quem o cargo esconde os valores em €
   // (as comissões ficam: são o dinheiro da própria pessoa).
   const soDinheiro = new Set(['caixa', 'cobranca']);
   const semValores = !dono && perm?.verValores === false;

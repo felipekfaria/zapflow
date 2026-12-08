@@ -72,7 +72,7 @@ function fmtMoney(v: number | null | undefined, digits = 2) {
   if (v == null || !Number.isFinite(Number(v))) return 'Indisponível';
   return Number(v).toLocaleString('pt-BR', {
     style: 'currency',
-    currency: 'BRL',
+    currency: 'EUR',
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   });
@@ -175,7 +175,7 @@ export function FinanceModule({
 
   const [payAmount, setPayAmount] = useState('');
   const [payNote, setPayNote] = useState('');
-  const [payMethod, setPayMethod] = useState('pix');
+  const [payMethod, setPayMethod] = useState('transfer');
 
   // Forms
   const [entryForm, setEntryForm] = useState({
@@ -835,7 +835,7 @@ export function FinanceModule({
               <div className="fin-macro-metrics">
                 <div>
                   <span>USD / BRL</span>
-                  <strong className="mono">{marketPulse.usd || (fxRates[0] ? `R$ ${Number(fxRates[0].rate).toFixed(2)}` : '—')}</strong>
+                  <strong className="mono">{marketPulse.usd || (fxRates[0] ? `€ ${Number(fxRates[0].rate).toFixed(2)}` : '—')}</strong>
                 </div>
                 <div>
                   <span>Taxa SELIC</span>
@@ -1023,9 +1023,6 @@ export function FinanceModule({
             <div className="cli-chips">
               <button type="button" className={`cli-chip ${lancSection === 'ledger' ? 'on' : ''}`} onClick={() => setLancSection('ledger')}>
                 Lançamentos ({(ov?.entries || []).length})
-              </button>
-              <button type="button" className={`cli-chip ${lancSection === 'pix' ? 'on' : ''}`} onClick={() => setLancSection('pix')}>
-                Pix Real EMVCo ({(ov?.pixCharges || []).length})
               </button>
               <button type="button" className={`cli-chip ${lancSection === 'stock' ? 'on' : ''}`} onClick={() => setLancSection('stock')}>
                 Fornecedores & Reposição ({lowStock.length})
@@ -2086,7 +2083,7 @@ export function FinanceModule({
                 </label>
                 <div className="sys-form-grid">
                   <label>
-                    Valor (R$)
+                    Valor (€)
                     <input required type="number" min="0.01" step="0.01" className="mono" value={entryForm.amount} onChange={(e) => setEntryForm({ ...entryForm, amount: e.target.value })} />
                   </label>
                   <label>
@@ -2303,7 +2300,7 @@ export function FinanceModule({
                   <label>Origem<select value={transferForm.fromAccountId} onChange={(e) => setTransferForm({ ...transferForm, fromAccountId: e.target.value })}>{accountsList.map((a: any) => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
                   <label>Destino<select value={transferForm.toAccountId} onChange={(e) => setTransferForm({ ...transferForm, toAccountId: e.target.value })}>{accountsList.map((a: any) => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
                 </div>
-                <label>Valor (R$)<input required type="number" min="0.01" step="0.01" className="mono" value={transferForm.amount} onChange={(e) => setTransferForm({ ...transferForm, amount: e.target.value })} /></label>
+                <label>Valor (€)<input required type="number" min="0.01" step="0.01" className="mono" value={transferForm.amount} onChange={(e) => setTransferForm({ ...transferForm, amount: e.target.value })} /></label>
                 <label>Observação<input value={transferForm.note} onChange={(e) => setTransferForm({ ...transferForm, note: e.target.value })} placeholder="Opcional" /></label>
                 <div className="proposal-drawer-actions">
                   <button type="button" className="btn" onClick={() => setDrawer(null)}>Cancelar</button>
@@ -2356,7 +2353,7 @@ export function FinanceModule({
                   )}
                 </label>
                 <div className="sys-form-grid">
-                  <label>Valor total (R$)<input required type="number" min="0.01" step="0.01" className="mono" value={contractForm.total} onChange={(e) => setContractForm({ ...contractForm, total: e.target.value })} /></label>
+                  <label>Valor total (€)<input required type="number" min="0.01" step="0.01" className="mono" value={contractForm.total} onChange={(e) => setContractForm({ ...contractForm, total: e.target.value })} /></label>
                   <label>Parcelas<input required type="number" min="1" max="60" className="mono" value={contractForm.installments} onChange={(e) => setContractForm({ ...contractForm, installments: e.target.value })} /></label>
                 </div>
                 <div className="sys-form-grid">
@@ -2433,7 +2430,7 @@ export function FinanceModule({
                   <label>Tipo<select value={projectForm.kind} onChange={(e) => setProjectForm({ ...projectForm, kind: e.target.value })}><option value="project">Projeto</option><option value="cost_center">Centro de custo</option><option value="department">Operação</option></select></label>
                   <label>Rateio<select value={projectForm.allocation_rule} onChange={(e) => setProjectForm({ ...projectForm, allocation_rule: e.target.value })}><option value="direct">Somente diretos</option><option value="equal">Rateio igualitário</option></select></label>
                 </div>
-                <label>Orçamento previsto (R$)<input type="number" min="0" step="0.01" className="mono" value={projectForm.budget} onChange={(e) => setProjectForm({ ...projectForm, budget: e.target.value })} /></label>
+                <label>Orçamento previsto (€)<input type="number" min="0" step="0.01" className="mono" value={projectForm.budget} onChange={(e) => setProjectForm({ ...projectForm, budget: e.target.value })} /></label>
                 <div className="proposal-drawer-actions">
                   <button type="button" className="btn" onClick={() => setDrawer(null)}>Cancelar</button>
                   <button type="submit" className="btn btn-acao">Salvar projeto</button>
@@ -2477,7 +2474,7 @@ export function FinanceModule({
                   </div>
                   <div className="sys-form-grid">
                     <label>Identificador (* = todos)<input className="mono" value={budgetForm.scope_id} onChange={(e) => setBudgetForm({ ...budgetForm, scope_id: e.target.value })} /></label>
-                    <label>Teto (R$)<input required type="number" min="1" step="0.01" className="mono" value={budgetForm.limitBrl} onChange={(e) => setBudgetForm({ ...budgetForm, limitBrl: e.target.value })} /></label>
+                    <label>Teto (€)<input required type="number" min="1" step="0.01" className="mono" value={budgetForm.limitBrl} onChange={(e) => setBudgetForm({ ...budgetForm, limitBrl: e.target.value })} /></label>
                   </div>
                   <label className="trk-check-row"><input type="checkbox" checked={budgetForm.enforce_block} onChange={(e) => setBudgetForm({ ...budgetForm, enforce_block: e.target.checked })} /> Bloquear novas chamadas de IA ao atingir 100%</label>
                   <button type="submit" className="btn btn-acao">Salvar orçamento</button>
@@ -2684,7 +2681,7 @@ export function FinanceModule({
                   await loadAll(true);
                 }}
               >
-                <label>Valor (R$)<input required type="number" min="0.01" step="0.01" className="mono" value={pixChargeForm.amount} onChange={(e) => setPixChargeForm({ ...pixChargeForm, amount: e.target.value })} /></label>
+                <label>Valor (€)<input required type="number" min="0.01" step="0.01" className="mono" value={pixChargeForm.amount} onChange={(e) => setPixChargeForm({ ...pixChargeForm, amount: e.target.value })} /></label>
                 <label>Descrição<input required value={pixChargeForm.description} onChange={(e) => setPixChargeForm({ ...pixChargeForm, description: e.target.value })} /></label>
                 <label>Cliente<BuscaCliente clientes={contacts} valor={pixChargeForm.contact_id} rotuloVazio="Nenhum (opcional)" onChange={(id) => setPixChargeForm({ ...pixChargeForm, contact_id: id })} /></label>
                 <div className="proposal-drawer-actions">
@@ -2735,8 +2732,8 @@ export function FinanceModule({
               >
                 <p className="trk-subcopy">Saldo em aberto: <b className="mono">{fmtMoney(targetEntry.openBrl)}</b></p>
                 <div className="sys-form-grid">
-                  <label>Valor (R$)<input required type="number" min="0.01" step="0.01" className="mono" value={payAmount} onChange={(e) => setPayAmount(e.target.value)} /></label>
-                  <label>Meio<select value={payMethod} onChange={(e) => setPayMethod(e.target.value)}><option value="pix">Pix</option><option value="transfer">Transferência</option><option value="card">Cartão</option><option value="boleto">Boleto</option><option value="cash">Dinheiro</option></select></label>
+                  <label>Valor (€)<input required type="number" min="0.01" step="0.01" className="mono" value={payAmount} onChange={(e) => setPayAmount(e.target.value)} /></label>
+                  <label>Meio<select value={payMethod} onChange={(e) => setPayMethod(e.target.value)}><option value="transfer">Transferência</option><option value="card">Cartão</option><option value="boleto">Boleto</option><option value="cash">Dinheiro</option></select></label>
                 </div>
                 <label>Observação<input value={payNote} onChange={(e) => setPayNote(e.target.value)} placeholder="Opcional" /></label>
                 <div className="proposal-drawer-actions">
@@ -2763,7 +2760,7 @@ export function FinanceModule({
                   await loadAll(true);
                 }}
               >
-                <label>Valor do estorno (R$)<input required type="number" min="0.01" step="0.01" className="mono" value={payAmount} onChange={(e) => setPayAmount(e.target.value)} /></label>
+                <label>Valor do estorno (€)<input required type="number" min="0.01" step="0.01" className="mono" value={payAmount} onChange={(e) => setPayAmount(e.target.value)} /></label>
                 <label>Motivo<input required value={payNote} onChange={(e) => setPayNote(e.target.value)} /></label>
                 <div className="proposal-drawer-actions">
                   <button type="button" className="btn" onClick={() => setDrawer(null)}>Cancelar</button>

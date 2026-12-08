@@ -365,7 +365,7 @@ function PecasDe({ id }: { id: Pecas }) {
     mesa: (
       <div className="nv-peca nv-peca-escura">
         <small>Caixa do mês</small>
-        <b>R$ 96 mil</b>
+        <b>€ 96 mil</b>
         <svg viewBox="0 0 140 40" className="nv-linha">
           <path d="M2 34 C 22 30, 30 22, 46 24 S 74 12, 90 16 S 118 6, 136 4" />
           <circle cx="136" cy="4" r="3.5" />
